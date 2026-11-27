@@ -1,0 +1,9 @@
+extends: theme-check:recommended
+
+ignore:
+  - scratch/**
+  - blocks/**
+  - node_modules/**
+
+ImgWidthAndHeight:
+  enabled: false

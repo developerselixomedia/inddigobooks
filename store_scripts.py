@@ -570,7 +570,7 @@ function orderCurrentPodiumWhatsApp() {
     "Please confirm availability and share COD / Payment details!"
   ];
   const msg = lines.join("\\n");
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(msg), '_blank');
+  window.location.href = "mailto:info@indigobooks.com?subject=Book%20Order%20Inquiry&body=" + encodeURIComponent(msg);
 }
 
 
@@ -1313,7 +1313,7 @@ function openOverviewModal(bookArg) {
       "*Format:* " + (book.binding || 'Paperback'),
       "Please confirm availability and share COD / Payment details!"
     ];
-        waBtn.href = "https://wa.me/918933063306?text=" + encodeURIComponent(lines.join("\\n"));
+        waBtn.href = "mailto:info@indigobooks.com?subject=Book%20Order%20Inquiry&body=" + encodeURIComponent(lines.join("\\n"));
   }
 
   modal.classList.add('is-active');
@@ -2086,7 +2086,7 @@ function checkoutWhatsApp() {
       num_items: cart.length
     });
   }
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(text), '_blank');
+  window.location.href = "mailto:info@indigobooks.com?subject=Reading%20Cart%20Inquiry&body=" + encodeURIComponent(text);
 }
 
 
@@ -2521,6 +2521,10 @@ function closeDedicatedProductPage() {
   const searchView = document.getElementById('indigo-search-results-view');
   if (!pdpView) return;
 
+  currentActivePdpBook = null;
+  currentActivePdpVariant = null;
+  currentPdpQuantity = 1;
+
   pdpView.style.display = 'none';
   if (searchView && currentSearchResultsList.length > 0 && activeSearchQuery) {
     searchView.style.display = 'block';
@@ -2608,7 +2612,7 @@ function pdpWhatsAppOrder() {
     'Please confirm delivery to my pincode and share tracking details. Thank you!'
   ];
   const msg = encodeURIComponent(msgParts.join(String.fromCharCode(10)));
-  window.open('https://wa.me/918933063306?text=' + msg, '_blank');
+  window.location.href = 'mailto:info@indigobooks.com?subject=Indigo%20Books%20Inquiry&body=' + msg;
 }
 
 // --- ROBUST AUTHOR MATCHING ENGINE ---
@@ -3128,6 +3132,18 @@ function openExpressPhoneCheckout(bookId, qty) {
   const modal = document.getElementById('indigo-express-checkout-modal') || document.getElementById('expressPhoneCheckoutModal');
   if (!modal) return;
 
+  // If no specific book requested, check if cart has items
+  if (!bookId && !currentActivePdpBook && (!cart || cart.length === 0)) {
+    if (typeof toggleCartDrawer === 'function') {
+      toggleCartDrawer(true);
+    } else if (typeof window.toggleCartDrawer === 'function') {
+      window.toggleCartDrawer(true);
+    } else {
+      alert("Your reading bag is currently empty! Please choose a book first.");
+    }
+    return;
+  }
+
   // CRITICAL: Close cart drawer and solo book view so checkout modal is 100% visible
   if (typeof toggleCartDrawer === 'function') toggleCartDrawer(false);
   if (typeof window.toggleCartDrawer === 'function') window.toggleCartDrawer(false);
@@ -3186,8 +3202,8 @@ function openExpressPhoneCheckout(bookId, qty) {
   if (currentActivePdpBook) {
     if (prevWrap) prevWrap.style.display = 'flex';
     if (prevThumb) {
-      prevThumb.src = currentActivePdpBook.cover || '';
-      prevThumb.style.display = currentActivePdpBook.cover ? 'block' : 'none';
+      prevThumb.src = currentActivePdpBook.cover || currentActivePdpBook.image || '';
+      prevThumb.style.display = (currentActivePdpBook.cover || currentActivePdpBook.image) ? 'block' : 'none';
     }
     if (prevTitle) prevTitle.textContent = currentActivePdpBook.title || 'Book';
     if (prevMeta) {
@@ -3195,18 +3211,31 @@ function openExpressPhoneCheckout(bookId, qty) {
       const auth = currentActivePdpBook.author || 'Indigo Books';
       prevMeta.textContent = fmt + ' • ' + auth;
     }
+  } else if (cart && cart.length > 0) {
+    const firstItem = cart[0];
+    if (prevWrap) prevWrap.style.display = 'flex';
+    if (prevThumb) {
+      prevThumb.src = firstItem.image || firstItem.cover || '';
+      prevThumb.style.display = (firstItem.image || firstItem.cover) ? 'block' : 'none';
+    }
+    if (prevTitle) {
+      prevTitle.textContent = cart.length === 1 ? (firstItem.title || 'Book') : (cart.length + ' Books in Reading Bag');
+    }
+    if (prevMeta) {
+      prevMeta.textContent = cart.length === 1 ? ((firstItem.binding || firstItem.format || 'Paperback') + ' • ' + (firstItem.author || 'Indigo Books')) : 'Selected Editions • Pan-India Courier';
+    }
   } else {
     if (prevWrap) prevWrap.style.display = 'none';
   }
 
   // Calculate order total with authentic pricing
-  let total = 299;
+  let total = 0;
   if (currentActivePdpBook) {
-    const rawP = currentActivePdpBook.selectedPrice || (currentActivePdpVariant ? currentActivePdpVariant.price : (currentActivePdpBook.rawPrice || currentActivePdpBook.raw_price || currentActivePdpBook.mrp || currentActivePdpBook.price || 299));
-    total = window.cleanPrice(rawP, 299) * (currentPdpQuantity || 1);
+    const rawP = currentActivePdpBook.selectedPrice || (currentActivePdpVariant ? currentActivePdpVariant.price : (currentActivePdpBook.rawPrice || currentActivePdpBook.raw_price || currentActivePdpBook.mrp || currentActivePdpBook.price || 0));
+    total = (window.cleanPrice ? window.cleanPrice(rawP, 0) : (parseFloat(rawP) || 0)) * (currentPdpQuantity || 1);
   } else if (cart && cart.length > 0) {
     total = cart.reduce(function(acc, item) {
-      const pr = typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[^0-9.]/g, '') || 299);
+      const pr = typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[^0-9.]/g, '') || 0);
       return acc + (pr * (item.quantity || 1));
     }, 0);
   }
@@ -3352,12 +3381,52 @@ function submitExpressPhoneOrder(event) {
   
   const paymentMethod = document.querySelector('input[name="checkoutPayment"]:checked') ? document.querySelector('input[name="checkoutPayment"]:checked').value : 'cod';
 
+  const isLiveShopify = (window.location.hostname.indexOf('indigobooks') !== -1 || window.location.hostname.indexOf('myshopify') !== -1);
+
+  // When on live hosted store, route directly to Shopify Checkout with prefilled shipping details so the order is officially recorded in Shopify Admin!
+  if (isLiveShopify && typeof resolveShopifyVariant === 'function') {
+    const targetBook = currentActivePdpBook || (cart && cart.length ? cart[0] : null);
+    if (!targetBook) {
+      alert("No books selected for checkout. Please select a book to order.");
+      return false;
+    }
+    const preferredFmt = targetBook.selectedFormat || targetBook.binding || 'Paperback';
+    const variantId = resolveShopifyVariant(targetBook, preferredFmt);
+
+    closeExpressPhoneCheckout();
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: variantId,
+        quantity: 1,
+        properties: {
+          'Buyer Name': name,
+          'Phone': phone,
+          'City': city,
+          'PIN Code': pincode,
+          'Payment Mode': 'Cash on Delivery (COD)'
+        }
+      })
+    }).finally(function() {
+      const checkoutRedirectUrl = '/checkout?checkout[shipping_address][first_name]=' + encodeURIComponent(name) +
+        '&checkout[shipping_address][address1]=' + encodeURIComponent(address) +
+        '&checkout[shipping_address][city]=' + encodeURIComponent(city) +
+        '&checkout[shipping_address][zip]=' + encodeURIComponent(pincode) +
+        '&checkout[shipping_address][country]=India' +
+        '&checkout[shipping_address][phone]=' + encodeURIComponent(phone);
+      window.location.href = checkoutRedirectUrl;
+    });
+    return false;
+  }
+
   const orderId = '#IND-' + Math.floor(100000 + Math.random() * 900000);
   const totalEl = document.getElementById('checkoutOrderTotal');
-  const total = totalEl ? totalEl.textContent : '₹299.00';
-  const numericTotal = parseFloat(total.replace(/[^0-9.]/g, '')) || 299;
+  const total = totalEl ? totalEl.textContent : '₹0.00';
+  const numericTotal = parseFloat(total.replace(/[^0-9.]/g, '')) || 0;
 
-  const bookInfo = currentActivePdpBook ? (currentActivePdpBook.title + ' (' + (currentActivePdpBook.selectedFormat || currentActivePdpBook.binding || currentActivePdpBook.format || 'Book') + ')') : 'Indigo Books Collection';
+  const bookInfo = currentActivePdpBook ? (currentActivePdpBook.title + ' (' + (currentActivePdpBook.selectedFormat || currentActivePdpBook.binding || currentActivePdpBook.format || 'Book') + ')') : (cart && cart.length ? (cart.length === 1 ? cart[0].title : (cart.length + ' Books in Reading Bag')) : 'Indigo Books Collection');
 
   const orderRecord = {
     orderId: orderId,
@@ -3423,7 +3492,7 @@ function submitExpressPhoneOrder(event) {
     }
 
     // Dynamic UPI Intent Link for mobile & dynamic QR code
-    const upiUrl = 'upi://pay?pa=8933063306@paytm&pn=Indigo%20Books%20India&am=' + numericTotal.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Order ' + orderId);
+    const upiUrl = 'upi://pay?pa=indigobooks@paytm&pn=Indigo%20Books%20India&am=' + numericTotal.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Order ' + orderId);
 
     if (payActionWrap) {
       payActionWrap.style.display = isUpi ? 'block' : 'none';
@@ -3440,10 +3509,10 @@ function submitExpressPhoneOrder(event) {
       const waMsg = isUpi 
         ? encodeURIComponent('Hello Indigo Books India! I placed Order ' + orderId + ' for ' + bookInfo + ' (' + total + ') via UPI. Attaching payment screenshot.')
         : encodeURIComponent('Hello Indigo Books India! I placed Order ' + orderId + ' for ' + bookInfo + ' (' + total + ') with Cash on Delivery. Please confirm dispatch.');
-      waLink.href = 'https://wa.me/918933063306?text=' + waMsg;
+      waLink.href = 'mailto:info@indigobooks.com?subject=Order%20Inquiry&body=' + waMsg;
       waLink.innerHTML = isUpi 
-        ? '<i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Send UPI Confirmation on WhatsApp (+91 8933063306)'
-        : '<i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Track Order via WhatsApp (+91 8933063306)';
+        ? '<i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Send UPI Confirmation to info@indigobooks.com'
+        : '<i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Track Order via info@indigobooks.com';
     }
 
     confirmModal.classList.add('is-active');
@@ -4189,7 +4258,7 @@ function renderCurrentSearchResults() {
           <button type="button" onclick="window.closeSearchResultsView(); scrollToCatalog('all');" style="background: #0066B3; color: #FFFFFF; border: none; border-radius: 8px; padding: 10px 20px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
             Browse All 5,500+ Books &rarr;
           </button>
-          <a href="https://wa.me/918933063306?text=Hello%20Indigo%20Books!%20I%20am%20looking%20for%20a%20book:%20${encodeURIComponent(activeSearchQuery)}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #FFFFFF; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13.5px; font-weight: 700; text-decoration: none;">
+          <a href="mailto:info@indigobooks.com?subject=Book%20Request&body=Hello%20Indigo%20Books!%20I%20am%20looking%20for%20a%20book:%20${encodeURIComponent(activeSearchQuery)}" style="display: inline-flex; align-items: center; gap: 6px; background: #0F172A; color: #FFFFFF; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13.5px; font-weight: 700; text-decoration: none;">
             <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Inquire on WhatsApp
           </a>
         </div>

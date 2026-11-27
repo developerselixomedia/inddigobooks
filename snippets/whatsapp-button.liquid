@@ -6,7 +6,7 @@
   - class: Optional CSS class
 {% endcomment %}
 
-{%- assign phone = settings.whatsapp_number | default: '918933063306' | remove: '+' | remove: ' ' | remove: '-' -%}
+{%- assign phone = settings.whatsapp_number | default: 'info@indigobooks.com' | remove: '+' | remove: ' ' | remove: '-' -%}
 
 {%- case mode -%}
   {%- when 'floating' -%}

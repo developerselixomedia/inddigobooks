@@ -16,7 +16,7 @@
       if (!btn) return;
 
       e.preventDefault();
-      const phone = btn.dataset.phone || window.ShopifyTheme.whatsappNumber || '918933063306';
+      const phone = btn.dataset.phone || window.ShopifyTheme.whatsappNumber || 'info@indigobooks.com';
       const shopName = btn.dataset.shop || 'Indigo Books India';
 
       // Fetch current cart contents

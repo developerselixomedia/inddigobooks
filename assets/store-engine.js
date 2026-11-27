@@ -121,7 +121,7 @@ function openCurrentPodiumOverview() {
 function orderCurrentPodiumWhatsApp() {
   const book = PODIUM_BOOKS[currentPodiumIndex];
   const msg = "Hello Indigo Books Prayagraj! I would like to order: " + book.title + " (Price: " + book.price + "). Please confirm stock and COD details.";
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(msg), '_blank');
+  window.open("https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(msg), '_blank');
 }
 
 
@@ -369,7 +369,7 @@ function openOverviewModal(bookId) {
   const waBtn = document.getElementById('modalWhatsAppBtn');
   if (waBtn) {
     const msg = "Hello Indigo Books India! I would like to order: " + book.title + " (Price: ₹" + book.price + "). Please confirm availability.";
-    waBtn.href = "https://wa.me/918933063306?text=" + encodeURIComponent(msg);
+    waBtn.href = "https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(msg);
   }
 
   modal.classList.add('is-active');
@@ -518,7 +518,7 @@ function checkoutWhatsApp() {
   text += "\n*Cart Subtotal:* ₹" + total.toFixed(2) + "\n";
   text += "*Dispatch Location:* Prayagraj Hub\n\nPlease confirm delivery time & COD address!";
 
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(text), '_blank');
+  window.open("https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(text), '_blank');
 }
 
 

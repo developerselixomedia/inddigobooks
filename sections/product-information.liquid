@@ -25,6 +25,8 @@
               class="product-main-cover"
               id="ProductMainImage"
               loading="eager"
+              width="800"
+              height="1200"
             >
           {%- else -%}
             <div class="product-cover-placeholder">{% render 'icon', name: 'book' %}</div>
@@ -45,7 +47,7 @@
                 data-full-src="{{ media | image_url: width: 800 }}"
                 aria-label="View media {{ forloop.index }}"
               >
-                <img src="{{ media | image_url: width: 140 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy">
+                <img src="{{ media | image_url: width: 140 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" width="70" height="105">
               </button>
             {%- endfor -%}
           </div>

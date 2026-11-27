@@ -1,0 +1,6 @@
+# -*- coding: utf-8 -*-
+with open('sections/main-store.liquid', 'r', encoding='utf-8') as f:
+    lines = f.readlines()
+
+for i in range(34, 55):
+    print(f"{i+1}: {lines[i].strip()}")

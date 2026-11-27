@@ -2,7 +2,7 @@
 
 Official website reference: **[https://www.indigobooksindia.com/](https://www.indigobooksindia.com/)**  
 Headquarters: **Prayagraj, Uttar Pradesh, India**  
-WhatsApp & Customer Support: **+91 8933063306** | Email: **info@indigobooks.com**  
+WhatsApp & Customer Support: **info@indigobooks.com** | Email: **info@indigobooks.com**  
 Instagram: **[@indigobooksindia](https://www.instagram.com/indigobooksindia)** | Facebook: **[@indigobooks](https://www.facebook.com/indigobooks)**
 
 ---
@@ -32,7 +32,7 @@ indigo books/
 │   ├── _*.liquid                       # 48 internal Horizon component blocks
 │   └── *.liquid                        # 47 customizable blocks (buy-buttons, accordion, etc.)
 ├── config/
-│   ├── settings_schema.json            # Customizer controls (WhatsApp: 918933063306, Meta Pixel)
+│   ├── settings_schema.json            # Customizer controls (WhatsApp: info@indigobooks.com, Meta Pixel)
 │   └── settings_data.json              # Active store settings
 ├── layout/
 │   ├── theme.liquid                    # Base layout with OpenGraph, WhatsApp widget & Meta script
@@ -43,7 +43,7 @@ indigo books/
 ├── sections/                           # 42 section files matching Horizon structure 1:1
 │   ├── hero.liquid                     # "DISCOVER YOUR NEXT FAVOURITE BOOK"
 │   ├── header.liquid                   # Predictive search for 2,000+ titles
-│   ├── header-announcements.liquid     # Top bar: +91 8933063306 WhatsApp order
+│   ├── header-announcements.liquid     # Top bar: info@indigobooks.com WhatsApp order
 │   ├── cart-drawer-section.liquid      # Slide-out cart with "Order via WhatsApp"
 │   ├── collection-links.liquid         # Rekhta, Sudha Murty, Ruskin Bond, Law, Bundles
 │   ├── main-collection.liquid          # 2,000+ catalog page with faceted filtering
@@ -85,7 +85,7 @@ The theme is pre-configured with the actual core collections of Indigo Books Ind
 
 ## 4. WhatsApp Commerce & Automation Configuration
 
-1. **WhatsApp Business Number**: Configured as `918933063306` (matches live site `+91 8933063306`).
+1. **WhatsApp Business Number**: Configured as `info@indigobooks.com` (matches live site `info@indigobooks.com`).
 2. **PDP 1-Click Order**:
    ```text
    Hello Indigo Books India! 📚

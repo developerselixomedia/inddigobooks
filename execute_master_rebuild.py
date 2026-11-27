@@ -491,7 +491,7 @@ window.returnToHome = function(event) {
       "*Format:* " + (book.binding || 'Paperback'),
       "Please confirm availability and share COD / Payment details!"
     ];
-    waBtn.href = "https://wa.me/918933063306?text=" + encodeURIComponent(lines.join("\\n"));
+    waBtn.href = "https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(lines.join("\\n"));
   }
 
   modal.classList.add('is-active');

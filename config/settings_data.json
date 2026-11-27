@@ -7,7 +7,7 @@
     "color_whatsapp": "#25D366",
     "color_bg": "#ffffff",
     "color_text": "#1e293b",
-    "whatsapp_number": "918933063306",
+    "whatsapp_number": "info@indigobooks.com",
     "whatsapp_agent_name": "Indigo Books India",
     "whatsapp_floating_tooltip": "Need book recommendations? Chat with Indigo Books Prayagraj!",
     "enable_floating_whatsapp": true,
@@ -24,6 +24,6 @@
     "color_bg_cream": "#fcf8f2",
     "color_hero_sage": "#d8e8e4",
     "color_hero_sand": "#f5e6cb",
-    "support_phone": "+91 8933063306"
+    "support_phone": "info@indigobooks.com"
   }
 }

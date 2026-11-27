@@ -1,11 +1,11 @@
 {
   "sections": {
-    "main_search": {
+    "main": {
       "type": "main-search",
       "settings": {}
     }
   },
   "order": [
-    "main_search"
+    "main"
   ]
 }

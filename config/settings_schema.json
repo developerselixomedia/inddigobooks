@@ -86,8 +86,8 @@
         "type": "text",
         "id": "whatsapp_number",
         "label": "WhatsApp Business Phone Number (with Country Code, no + or spaces)",
-        "default": "918933063306",
-        "info": "Example: 918933063306 for Indigo Books India"
+        "default": "info@indigobooks.com",
+        "info": "Example: info@indigobooks.com for Indigo Books India"
       },
       {
         "type": "text",

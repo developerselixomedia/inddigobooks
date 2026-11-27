@@ -267,7 +267,7 @@ function orderCurrentPodiumWhatsApp() {
     "Please confirm availability and share COD / Payment details!"
   ];
   const msg = lines.join("\n");
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(msg), '_blank');
+  window.open("https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(msg), '_blank');
 }
 
 
@@ -677,7 +677,7 @@ function openOverviewModal(bookArg) {
       "Please confirm availability and share COD / Payment details!"
     ];
     const msg = lines.join("\n");
-    waBtn.href = "https://wa.me/918933063306?text=" + encodeURIComponent(msg);
+    waBtn.href = "https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(msg);
   }
 
   modal.classList.add('is-active');
@@ -863,7 +863,7 @@ function checkoutWhatsApp() {
   lines.push("Please confirm delivery time & COD address!");
 
   const text = lines.join("\n");
-  window.open("https://wa.me/918933063306?text=" + encodeURIComponent(text), '_blank');
+  window.open("https://wa.me/info@indigobooks.com?text=" + encodeURIComponent(text), '_blank');
 }
 
 

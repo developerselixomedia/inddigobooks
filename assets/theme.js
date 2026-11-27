@@ -399,7 +399,7 @@ window.openQuickView = function (bookData) {
       const price = elPrice ? elPrice.innerText : '₹399.00';
       const binding = book.binding || 'Paperback';
       const msg = 'Hello Indigo Books! \nI want to order: *' + title + '*\nAuthor: ' + author + '\nPrice: ' + price + '\nBinding: ' + binding + '\nPlease confirm availability for COD delivery!';
-      window.open('https://wa.me/918933063306?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/info@indigobooks.com?text=' + encodeURIComponent(msg), '_blank');
     };
   }
 
@@ -579,7 +579,7 @@ function updatePodiumStageShopify() {
     }
     if (waEl) {
       const waText = encodeURIComponent(`Hello Indigo Books, I want to order ${book.title} by ${book.author} at ₹${book.price}.`);
-      waEl.href = `https://wa.me/918933063306?text=${waText}`;
+      waEl.href = `https://wa.me/info@indigobooks.com?text=${waText}`;
     }
   }
 
@@ -1270,7 +1270,7 @@ window.openMiniOverview = function(bookDataOrId, event) {
   // WhatsApp Order Link
   if (elWhatsAppBtn) {
     const safeTitle = encodeURIComponent(book.title.replace(/['"]/g, ''));
-    elWhatsAppBtn.href = `https://wa.me/918933063306?text=Hello%20Indigo%20Books%2C%20I%20want%20to%20order%20the%20book%20*${safeTitle}*%20at%20%E2%82%B9${numPrice}.%20Please%20confirm%20COD%20availability!`;
+    elWhatsAppBtn.href = `https://wa.me/info@indigobooks.com?text=Hello%20Indigo%20Books%2C%20I%20want%20to%20order%20the%20book%20*${safeTitle}*%20at%20%E2%82%B9${numPrice}.%20Please%20confirm%20COD%20availability!`;
   }
 
   // Reset Excerpt and Pincode
@@ -1886,7 +1886,7 @@ function selectPodiumBook(index) {
 
   if (elWABtn) {
     const rawPrice = book.price.replace(/[^0-9.]/g, '');
-    const cleanNum = '918933063306';
+    const cleanNum = 'info@indigobooks.com';
     const waMsg = 'Hello Indigo Books Prayagraj! \nI would like to order: *' + book.title + '*\nAuthor: ' + book.author + '\nPrice: ' + book.price + '\nPlease confirm availability and share COD delivery details!';
     elWABtn.href = 'https://wa.me/' + cleanNum + '?text=' + encodeURIComponent(waMsg);
   }

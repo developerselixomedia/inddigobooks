@@ -30,11 +30,12 @@
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
       <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
     {%- else -%}
-      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon-192x192.png' | asset_url }}">
-      <link rel="icon" type="image/png" sizes="96x96" href="{{ 'favicon-96x96.png' | asset_url }}">
-      <link rel="icon" type="image/png" sizes="48x48" href="{{ 'favicon-48x48.png' | asset_url }}">
+      <link rel="icon" type="image/x-icon" href="{{ 'favicon.ico' | asset_url }}">
+      <link rel="shortcut icon" href="{{ 'favicon.ico' | asset_url }}">
       <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32x32.png' | asset_url }}">
-      <link rel="shortcut icon" href="{{ 'favicon-48x48.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="48x48" href="{{ 'favicon-48x48.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="96x96" href="{{ 'favicon-96x96.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon-192x192.png' | asset_url }}">
       <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
     {%- endif -%}
 
@@ -89,7 +90,7 @@
       "logo": "{{ 'indigo-books-logo.png' | asset_url }}",
       "image": "{{ 'indigo-books-logo.png' | asset_url }}",
       "description": "Premier bookstore in Prayagraj offering Hindi literature, UPSC, Law, and Urdu poetry.",
-      "telephone": "+918933063306",
+      "email": "info@indigobooks.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Prayagraj",
@@ -123,154 +124,147 @@
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'main-store.css' | asset_url | stylesheet_tag }}
 
-    <!-- HERO LOCKED 2-COLUMN & 3x2 GRID STYLES (NEVER BREAK) -->
-    <style id="hero-locked-styles">
-      #indigo-video-hero,
-      .ivh-section {
-        position: relative !important;
-        min-height: 520px !important;
-        width: 100% !important;
-        background: linear-gradient(115deg, #09132C 0%, #101D40 48%, #2B2118 78%, #4A3314 100%) !important;
-        overflow: hidden !important;
-        display: flex !important;
-        align-items: center !important;
-        padding: 0 !important;
+    <!-- Critical Above-the-fold Styles -->
+    
+    <style id="indigo-critical-hero-styles">
+      :root {
+        --bg-primary: #FAF8F5;
+        --bg-secondary: #EAE5DC;
+        --text-primary: #121212;
+        --accent-terracotta: #E04F33;
+        --font-serif: 'Merriweather', 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       }
-
-      .ivh-container {
-        position: relative !important;
-        z-index: 20 !important;
-        max-width: 1320px !important;
+      html, body {
         width: 100% !important;
-        margin: 0 auto !important;
-        padding: 44px 24px !important;
-        display: grid !important;
-        grid-template-columns: 1fr 1.1fr !important;
-        gap: 32px !important;
-        align-items: center !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FAF8F5 !important;
+        color: #121212 !important;
+        font-family: var(--font-sans) !important;
         box-sizing: border-box !important;
       }
-
-      .ivh-left {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        justify-content: center !important;
-        text-align: left !important;
-        z-index: 25 !important;
-        order: 1 !important;
-      }
-
-      .ivh-title {
-        font-family: 'Merriweather', Georgia, serif !important;
-        font-size: 52px !important;
-        font-weight: 700 !important;
-        line-height: 1.12 !important;
-        color: #FFFFFF !important;
-        margin: 0 0 16px 0 !important;
-      }
-
-      .ivh-story-italic {
-        font-family: 'Merriweather', Georgia, serif !important;
-        font-style: italic !important;
-        color: #E5A93C !important;
-      }
-
-      .ivh-right {
-        position: relative !important;
-        min-height: 430px !important;
+      *, *:before, *:after { box-sizing: border-box !important; }
+      h1, h2, h3, .serif-heading, .book-title { font-family: var(--font-serif) !important; }
+      
+      /* Sticky Cream Bookstore Navbar */
+      header, .site-navbar {
+        position: sticky !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
         width: 100% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        order: 2 !important;
+        background: #FFFFFF !important;
+        z-index: 10000 !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
       }
 
-      .ivh-rangoli-anchor {
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
-        width: 440px !important;
-        height: 440px !important;
-        transform: translate(-50%, -50%) !important;
-        z-index: 8 !important;
-        pointer-events: none !important;
-      }
-
-      .ivh-rangoli-spin {
+      /* Editorial Scatter Hero Critical Above-the-fold Layout */
+      #editorial-scatter-hero {
+        position: relative !important;
+        min-height: 800px !important;
+        height: 92vh !important;
         width: 100% !important;
-        height: 100% !important;
-        animation: ivhSpinClockwise 42s linear infinite !important;
-        transform-origin: center center !important;
-      }
-
-      @keyframes ivhSpinClockwise {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-      }
-
-      #ivh-books-grid,
-      .ivh-books-grid {
-        position: relative !important;
-        z-index: 25 !important;
-        display: grid !important;
-        grid-template-columns: repeat(3, 126px) !important;
-        grid-template-rows: repeat(2, 186px) !important;
-        gap: 18px !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 auto !important;
-      }
-
-      .ivh-book-card {
-        position: relative !important;
-        width: 126px !important;
-        height: 186px !important;
-        max-width: 126px !important;
-        max-height: 186px !important;
-        border-radius: 6px !important;
+        background: #FAF8F5 !important;
         overflow: hidden !important;
-        border-right: 4px solid #F8FAFC !important;
-        box-shadow: 0 14px 28px rgba(0,0,0,0.6) !important;
-        cursor: pointer !important;
-        background: #0F172A !important;
-        display: block !important;
-        transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.42s ease !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 1 !important;
       }
-
-      .ivh-book-card img {
+      .scatter-headline-center {
+        position: relative !important;
+        z-index: 20 !important;
+        text-align: center !important;
+        pointer-events: none !important;
+        padding: 0 20px !important;
+        max-width: 900px !important;
+      }
+      .scatter-title {
+        font-family: var(--font-serif) !important;
+        font-size: clamp(38px, 5.5vw, 76px) !important;
+        line-height: 1.1 !important;
+        font-weight: 700 !important;
+        color: #121212 !important;
+        margin: 0 !important;
+        letter-spacing: -0.02em !important;
+      }
+      .scatter-subtitle {
+        font-size: 11px !important;
+        letter-spacing: 0.26em !important;
+        text-transform: uppercase !important;
+        color: #666666 !important;
+        margin-top: 18px !important;
+        font-family: var(--font-sans) !important;
+        font-weight: 700 !important;
+      }
+      .scatter-svg-layer {
+        position: absolute !important;
+        inset: 0 !important;
         width: 100% !important;
         height: 100% !important;
-        max-width: 126px !important;
-        max-height: 186px !important;
+        pointer-events: none !important;
+        z-index: 15 !important;
+      }
+      .scatter-calligraphic-path {
+        stroke-dasharray: 1800;
+        stroke-dashoffset: 1800;
+        animation: drawPath 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+      }
+      @keyframes drawPath { to { stroke-dashoffset: 0; } }
+      .scatter-book-cover {
+        position: absolute !important;
+        z-index: 22 !important;
+        cursor: pointer !important;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      .scatter-book-cover img {
+        border-radius: 4px !important;
+        box-shadow: -8px 12px 24px rgba(0,0,0,0.25) !important;
         object-fit: cover !important;
         display: block !important;
       }
-
-      @media (max-width: 900px) {
-        .ivh-container {
-          grid-template-columns: 1fr !important;
-          padding: 24px 16px !important;
-        }
-        .ivh-title { font-size: 34px !important; }
-        .ivh-rangoli-anchor { width: 290px !important; height: 290px !important; }
-        #ivh-books-grid, .ivh-books-grid {
-          grid-template-columns: repeat(3, 94px) !important;
-          grid-template-rows: repeat(2, 140px) !important;
-          gap: 10px !important;
-        }
-        .ivh-book-card, .ivh-book-card img {
-          width: 94px !important;
-          height: 140px !important;
-          max-width: 94px !important;
-          max-height: 140px !important;
-        }
+      .v2-mobile-hero-showcase {
+        display: none !important;
       }
-    </style>
+      @media (max-width: 768px) {
+        .v2-mobile-hero-showcase { display: flex !important; }
+        .scatter-book-cover { display: none !important; }
+        #editorial-scatter-hero { min-height: 560px !important; height: auto !important; padding: 40px 0 !important; }
+      }
 
-    <!-- Global Safeguards & SVG Safety Constraints -->
-    <style>
-      /* STRICT MODAL OVERLAY & BACKDROP SYSTEM (ZERO JITTER / ZERO STACKING) */
+      /* Defensive Hidden States for All Modals & Drawers */
+      #v2MobileDrawer,
+      .v2-mobile-drawer {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: min(85vw, 340px) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        background: #FAF8F5 !important;
+        z-index: 2147483646 !important;
+        transform: translateX(-105%) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        pointer-events: none !important;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        box-shadow: 8px 0 32px rgba(0, 0, 0, 0.25) !important;
+      }
+      #v2MobileDrawer.is-open,
+      .v2-mobile-drawer.is-open {
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+      }
+      .v2-drawer-logo-img {
+        height: 30px !important;
+        max-width: 130px !important;
+        width: auto !important;
+        object-fit: contain !important;
+      }
       .indigo-modal-overlay,
       .express-checkout-modal-backdrop,
       .modal-overlay,
@@ -281,781 +275,132 @@
       #expressPhoneCheckoutModal,
       #orderConfirmationModal,
       #overviewModalOverlay,
-      #loginModalOverlay {
+      #loginModalOverlay,
+      #cartDrawerOverlay,
+      #v2MobileDrawerBackdrop {
         display: none !important;
-        position: fixed !important;
-        inset: 0 !important;
-        background: rgba(15, 23, 42, 0.75) !important;
-        backdrop-filter: blur(8px) !important;
-        -webkit-backdrop-filter: blur(8px) !important;
-        z-index: 1000000 !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 16px !important;
-        box-sizing: border-box !important;
       }
-
+      #v2MobileDrawer {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: min(85vw, 340px) !important;
+        height: 100vh !important;
+        background: #FAF8F5 !important;
+        z-index: 2147483646 !important;
+        transform: translateX(-105%) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        pointer-events: none !important;
+        box-shadow: 8px 0 32px rgba(0, 0, 0, 0.25) !important;
+      }
+      #v2MobileDrawer.is-open {
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+      }
+      #v2MobileDrawerBackdrop.is-open {
+        display: block !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .v2-drawer-logo-img {
+        height: 30px !important;
+        max-width: 130px !important;
+        width: auto !important;
+        object-fit: contain !important;
+      }
+      .v2-mobile-deck-card img {
+        width: 105px !important;
+        height: 156px !important;
+        max-width: 100% !important;
+        object-fit: cover !important;
+        border-radius: 4px !important;
+      }
+      .floating-store-location-btn, .store-location-float-btn {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 24px !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+        padding: 12px 18px !important;
+        border-radius: 999px !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25) !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+      }
       .indigo-modal-overlay.is-active,
       .express-checkout-modal-backdrop.is-active,
       .modal-overlay.is-active,
-      #indigo-express-checkout-modal.is-active,
-      #indigo-order-success-modal.is-active,
-      #indigo-overview-modal.is-active,
-      #indigo-signin-modal.is-active,
-      #expressPhoneCheckoutModal.is-active,
-      #orderConfirmationModal.is-active,
       #overviewModalOverlay.is-active,
-      #loginModalOverlay.is-active {
+      #loginModalOverlay.is-active,
+      #expressPhoneCheckoutModal.is-active,
+      #orderConfirmationModal.is-active {
         display: flex !important;
       }
-
-      /* ABSOLUTE SVG SAFETY CONSTRAINT (PREVENTS 1000PX SVG BLOWUPS) */
-      svg {
-        max-width: 100%;
-        flex-shrink: 0;
-      }
-      button svg, a svg, .btn svg {
-        width: 18px !important;
-        height: 18px !important;
-        display: inline-block !important;
-        vertical-align: middle !important;
-      }
-      .floating-wa-btn svg {
-        width: 28px !important;
-        height: 28px !important;
-      }
-
-      /* ABSOLUTE HORIZONTAL OVERFLOW & ZERO HORIZONTAL SCROLLBAR */
-      html, body {
-        width: 100% !important;
-        max-width: 100vw !important;
-        overflow-x: hidden !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-sizing: border-box !important;
-      }
-
-      *, *:before, *:after {
-        box-sizing: border-box !important;
-      }
-
-      /* STICKY CREAM NAVBAR AT ROOT LEVEL (MAX STACKING & OVERFLOW VISIBLE) */
-      header,
-      .site-header,
-      .site-navbar,
-      .main-navbar,
-      .navbar-inner,
-      .editorial-search-wrap,
-      header > nav {
-        position: sticky !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        overflow: visible !important;
-        z-index: 2147483647 !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
-      }
-
-      /* GUARANTEED FLOATING SEARCH DROPDOWN - FLOATS OVER ALL PAGES & MODALS */
-      .editorial-search-wrap {
-        position: relative !important;
-        flex: 1 1 340px !important;
-        max-width: 440px !important;
-        overflow: visible !important;
-        z-index: 2147483647 !important;
-      }
-
-      .editorial-search-results {
-        position: absolute !important;
-        top: calc(100% + 8px) !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        min-width: 320px !important;
-        max-width: 480px !important;
-        background: #FFFFFF !important;
-        border-radius: 14px !important;
-        border: 1px solid rgba(18, 18, 18, 0.14) !important;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
-        max-height: 480px !important;
-        overflow-y: auto !important;
-        display: none;
-        z-index: 2147483647 !important;
-      }
-
-      .editorial-search-item {
-        display: flex !important;
-        align-items: center !important;
-        gap: 12px !important;
-        padding: 10px 16px !important;
-        cursor: pointer !important;
-        border-bottom: 1px solid #F5F5F5 !important;
-        transition: background 0.15s ease !important;
-      }
-      .editorial-search-item:hover {
-        background: #FAF8F5 !important;
-      }
-
-      /* REMOVE CARETS / VERTICAL BARS IN STATS BAR */
-      .stats-bar *,
-      .stats-grid *,
-      [class*="stat"] *,
-      .stats-bar *::before,
-      .stats-bar *::after,
-      .stats-grid *::before,
-      .stats-grid *::after,
-      [class*="stat"]::before,
-      [class*="stat"]::after {
-        content: none !important;
-        border-right: none !important;
-        border-left: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        caret-color: transparent !important;
-      }
-
-      /* UNIVERSAL SECTION CONTAINER PADDING & MARGIN SYSTEM (1340PX / 32PX PADDING) */
-      .site-container,
-      .section-container,
-      .vault-container,
-      .catalog-container,
-      .voices-container,
-      .product-page-wrapper,
-      #law-academic-vault > div,
-      #indian-voices-section > div,
-      #shop-all-catalog > div,
-      #bestsellers-podium > div,
-      #category-bento-showcase > div,
-      #mehfil-rekhta > div {
-        max-width: 1340px !important;
-        width: 100% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 32px !important;
-        padding-right: 32px !important;
-        box-sizing: border-box !important;
-      }
-
-      @media (max-width: 768px) {
-        .site-container,
-        .section-container,
-        .vault-container,
-        .catalog-container,
-        .voices-container,
-        .product-page-wrapper,
-        #law-academic-vault > div,
-        #indian-voices-section > div,
-        #shop-all-catalog > div,
-        #bestsellers-podium > div,
-        #category-bento-showcase > div,
-        #mehfil-rekhta > div {
-          padding-left: 16px !important;
-          padding-right: 16px !important;
-        }
-      }
-
-      /* FULL-WIDTH STATS COUNTER BAR */
-      .stats-bar {
+      #v2MobileDrawerBackdrop.is-open {
         display: block !important;
-        width: 100% !important;
-        background: #FFFFFF !important;
-        border-bottom: 1px solid #E2E8F0 !important;
-        padding: 28px 0 !important;
-        box-sizing: border-box !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
       }
-
-      .stats-grid {
-        display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 24px !important;
-        width: 100% !important;
-        max-width: 1320px !important;
-        margin: 0 auto !important;
-        padding: 0 28px !important;
-        box-sizing: border-box !important;
+      .floating-store-location-btn, .store-location-float-btn {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 24px !important;
+        z-index: 9999 !important;
+        display: flex !important;
         align-items: center !important;
+        gap: 10px !important;
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+        padding: 12px 18px !important;
+        border-radius: 999px !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25) !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
       }
-
-      @media (max-width: 768px) {
-        .stats-grid {
-          grid-template-columns: repeat(2, 1fr) !important;
-          gap: 16px !important;
-          padding: 0 16px !important;
-        }
+      .floating-store-location-btn:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35) !important;
       }
+      .floating-store-location-btn svg {
+        color: #F59E0B !important;
+        flex-shrink: 0 !important;
+      }
+      svg { max-width: 100%; flex-shrink: 0; }
     </style>
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest" defer="defer"></script>
 
-    <!-- Verified Shopify CDN Asset Map -->
+    <!-- Dynamic Shopify Asset URL Resolver & Universal Self-Healing CDN Fallback -->
     <script>
       window.SHOPIFY_ASSET_URL_ROOT = "{{ 'theme.css' | asset_url }}".replace(/theme\.css(\?.*)?$/, '');
-      window.PODIUM_CDN_COVERS = {
-        "podium-godan": "{{ 'hero-godan.jpg' | asset_url }}",
-        "godan": "{{ 'hero-godan.jpg' | asset_url }}",
-        "godan-premchand": "{{ 'hero-godan.jpg' | asset_url }}",
-        "hero-book-godan": "{{ 'hero-godan.jpg' | asset_url }}",
-        "podium-raag-darbari": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "raag-darbari": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "raag-darbari-shrilal-shukla": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "hero-book-raag": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "podium-chitralekha": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "chitralekha": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "chitralekha-bhagwaticharan-verma": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "hero-book-chitralekha": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "podium-rashmirathi": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "rashmirathi": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "rashmirathi-dinkar-granthmala-ramdhari-singh-dinkar": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "hero-book-rashmirathi": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "podium-ishq-mishra": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "podium-kuchh-ishq": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "kuchh-ishq": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "kuchh-ishq-kiya-kuchh-kaam-kiya-piyush-mishra": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "hero-book-kuchh-ishq": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "rekhta-kuchh-ishq": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "hero-book-gypsy": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "hindi-gypsy": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "gypsy-ila-chandra-joshi": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "book-tarkash": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "rekhta-tarkash": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "book-aadha-gaon": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "aadha-gaon": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "book-mahabhoj": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "mahabhoj": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "book-shekhar": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "shekhar": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "book-gaban": "{{ 'book-gaban.jpg' | asset_url }}",
-        "gaban": "{{ 'book-gaban.jpg' | asset_url }}",
-        "book-nirmala": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "nirmala": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "hero-book-murakami": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "book-murakami": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "book-samvidhan": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "vault-law-constitution": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "vault-law-highcourt": "{{ 'book-highcourt.jpg' | asset_url }}",
-        "vault-law-ucc": "{{ 'book-sanhita.jpg' | asset_url }}",
-        "vault-law-judiciary": "{{ 'book-kasauti.jpg' | asset_url }}",
-        "rekhta-rashmirathi": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "rekhta-dhuaan": "{{ 'hero-book-dhuaan.jpg' | asset_url }}",
-        "rekhta-guzare-lamhe": "{{ 'book-guzare-lamhe.jpg' | asset_url }}",
-        "apple-touch-icon.png": "{{ 'apple-touch-icon.png' | asset_url }}",
-        "assets/apple-touch-icon.png": "{{ 'apple-touch-icon.png' | asset_url }}",
-        "./assets/apple-touch-icon.png": "{{ 'apple-touch-icon.png' | asset_url }}",
-        "apple-touch-icon": "{{ 'apple-touch-icon.png' | asset_url }}",
-        "book-10-faisle.jpg": "{{ 'book-10-faisle.jpg' | asset_url }}",
-        "assets/book-10-faisle.jpg": "{{ 'book-10-faisle.jpg' | asset_url }}",
-        "./assets/book-10-faisle.jpg": "{{ 'book-10-faisle.jpg' | asset_url }}",
-        "book-10-faisle": "{{ 'book-10-faisle.jpg' | asset_url }}",
-        "book-a-astu-ka.jpg": "{{ 'book-a-astu-ka.jpg' | asset_url }}",
-        "assets/book-a-astu-ka.jpg": "{{ 'book-a-astu-ka.jpg' | asset_url }}",
-        "./assets/book-a-astu-ka.jpg": "{{ 'book-a-astu-ka.jpg' | asset_url }}",
-        "book-a-astu-ka": "{{ 'book-a-astu-ka.jpg' | asset_url }}",
-        "book-aadha-gaon.jpg": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "assets/book-aadha-gaon.jpg": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "./assets/book-aadha-gaon.jpg": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "book-aadha-gaon": "{{ 'book-aadha-gaon.jpg' | asset_url }}",
-        "book-acotar.jpg": "{{ 'book-acotar.jpg' | asset_url }}",
-        "assets/book-acotar.jpg": "{{ 'book-acotar.jpg' | asset_url }}",
-        "./assets/book-acotar.jpg": "{{ 'book-acotar.jpg' | asset_url }}",
-        "book-acotar": "{{ 'book-acotar.jpg' | asset_url }}",
-        "book-alchemised.jpg": "{{ 'book-alchemised.jpg' | asset_url }}",
-        "assets/book-alchemised.jpg": "{{ 'book-alchemised.jpg' | asset_url }}",
-        "./assets/book-alchemised.jpg": "{{ 'book-alchemised.jpg' | asset_url }}",
-        "book-alchemised": "{{ 'book-alchemised.jpg' | asset_url }}",
-        "book-anil-naik.jpg": "{{ 'book-anil-naik.jpg' | asset_url }}",
-        "assets/book-anil-naik.jpg": "{{ 'book-anil-naik.jpg' | asset_url }}",
-        "./assets/book-anil-naik.jpg": "{{ 'book-anil-naik.jpg' | asset_url }}",
-        "book-anil-naik": "{{ 'book-anil-naik.jpg' | asset_url }}",
-        "book-anusandhan.jpg": "{{ 'book-anusandhan.jpg' | asset_url }}",
-        "assets/book-anusandhan.jpg": "{{ 'book-anusandhan.jpg' | asset_url }}",
-        "./assets/book-anusandhan.jpg": "{{ 'book-anusandhan.jpg' | asset_url }}",
-        "book-anusandhan": "{{ 'book-anusandhan.jpg' | asset_url }}",
-        "book-aurat-farosh.jpg": "{{ 'book-aurat-farosh.jpg' | asset_url }}",
-        "assets/book-aurat-farosh.jpg": "{{ 'book-aurat-farosh.jpg' | asset_url }}",
-        "./assets/book-aurat-farosh.jpg": "{{ 'book-aurat-farosh.jpg' | asset_url }}",
-        "book-aurat-farosh": "{{ 'book-aurat-farosh.jpg' | asset_url }}",
-        "book-azad.jpg": "{{ 'book-azad.jpg' | asset_url }}",
-        "assets/book-azad.jpg": "{{ 'book-azad.jpg' | asset_url }}",
-        "./assets/book-azad.jpg": "{{ 'book-azad.jpg' | asset_url }}",
-        "book-azad": "{{ 'book-azad.jpg' | asset_url }}",
-        "book-badalata-desh.jpg": "{{ 'book-badalata-desh.jpg' | asset_url }}",
-        "assets/book-badalata-desh.jpg": "{{ 'book-badalata-desh.jpg' | asset_url }}",
-        "./assets/book-badalata-desh.jpg": "{{ 'book-badalata-desh.jpg' | asset_url }}",
-        "book-badalata-desh": "{{ 'book-badalata-desh.jpg' | asset_url }}",
-        "book-bench-bar.jpg": "{{ 'book-bench-bar.jpg' | asset_url }}",
-        "assets/book-bench-bar.jpg": "{{ 'book-bench-bar.jpg' | asset_url }}",
-        "./assets/book-bench-bar.jpg": "{{ 'book-bench-bar.jpg' | asset_url }}",
-        "book-bench-bar": "{{ 'book-bench-bar.jpg' | asset_url }}",
-        "book-cheelwali-kothi.jpg": "{{ 'book-cheelwali-kothi.jpg' | asset_url }}",
-        "assets/book-cheelwali-kothi.jpg": "{{ 'book-cheelwali-kothi.jpg' | asset_url }}",
-        "./assets/book-cheelwali-kothi.jpg": "{{ 'book-cheelwali-kothi.jpg' | asset_url }}",
-        "book-cheelwali-kothi": "{{ 'book-cheelwali-kothi.jpg' | asset_url }}",
-        "book-gaban.jpg": "{{ 'book-gaban.jpg' | asset_url }}",
-        "assets/book-gaban.jpg": "{{ 'book-gaban.jpg' | asset_url }}",
-        "./assets/book-gaban.jpg": "{{ 'book-gaban.jpg' | asset_url }}",
-        "book-gaban": "{{ 'book-gaban.jpg' | asset_url }}",
-        "book-guzara-hua-zamana.jpg": "{{ 'book-guzara-hua-zamana.jpg' | asset_url }}",
-        "assets/book-guzara-hua-zamana.jpg": "{{ 'book-guzara-hua-zamana.jpg' | asset_url }}",
-        "./assets/book-guzara-hua-zamana.jpg": "{{ 'book-guzara-hua-zamana.jpg' | asset_url }}",
-        "book-guzara-hua-zamana": "{{ 'book-guzara-hua-zamana.jpg' | asset_url }}",
-        "book-guzare-lamhe.jpg": "{{ 'book-guzare-lamhe.jpg' | asset_url }}",
-        "assets/book-guzare-lamhe.jpg": "{{ 'book-guzare-lamhe.jpg' | asset_url }}",
-        "./assets/book-guzare-lamhe.jpg": "{{ 'book-guzare-lamhe.jpg' | asset_url }}",
-        "book-guzare-lamhe": "{{ 'book-guzare-lamhe.jpg' | asset_url }}",
-        "book-gyan-aur-karm.jpg": "{{ 'book-gyan-aur-karm.jpg' | asset_url }}",
-        "assets/book-gyan-aur-karm.jpg": "{{ 'book-gyan-aur-karm.jpg' | asset_url }}",
-        "./assets/book-gyan-aur-karm.jpg": "{{ 'book-gyan-aur-karm.jpg' | asset_url }}",
-        "book-gyan-aur-karm": "{{ 'book-gyan-aur-karm.jpg' | asset_url }}",
-        "book-gyandan.jpg": "{{ 'book-gyandan.jpg' | asset_url }}",
-        "assets/book-gyandan.jpg": "{{ 'book-gyandan.jpg' | asset_url }}",
-        "./assets/book-gyandan.jpg": "{{ 'book-gyandan.jpg' | asset_url }}",
-        "book-gyandan": "{{ 'book-gyandan.jpg' | asset_url }}",
-        "book-gyarahaveen.jpg": "{{ 'book-gyarahaveen.jpg' | asset_url }}",
-        "assets/book-gyarahaveen.jpg": "{{ 'book-gyarahaveen.jpg' | asset_url }}",
-        "./assets/book-gyarahaveen.jpg": "{{ 'book-gyarahaveen.jpg' | asset_url }}",
-        "book-gyarahaveen": "{{ 'book-gyarahaveen.jpg' | asset_url }}",
-        "book-haadse.jpg": "{{ 'book-haadse.jpg' | asset_url }}",
-        "assets/book-haadse.jpg": "{{ 'book-haadse.jpg' | asset_url }}",
-        "./assets/book-haadse.jpg": "{{ 'book-haadse.jpg' | asset_url }}",
-        "book-haadse": "{{ 'book-haadse.jpg' | asset_url }}",
-        "book-haashiye.jpg": "{{ 'book-haashiye.jpg' | asset_url }}",
-        "assets/book-haashiye.jpg": "{{ 'book-haashiye.jpg' | asset_url }}",
-        "./assets/book-haashiye.jpg": "{{ 'book-haashiye.jpg' | asset_url }}",
-        "book-haashiye": "{{ 'book-haashiye.jpg' | asset_url }}",
-        "book-hadappa.jpg": "{{ 'book-hadappa.jpg' | asset_url }}",
-        "assets/book-hadappa.jpg": "{{ 'book-hadappa.jpg' | asset_url }}",
-        "./assets/book-hadappa.jpg": "{{ 'book-hadappa.jpg' | asset_url }}",
-        "book-hadappa": "{{ 'book-hadappa.jpg' | asset_url }}",
-        "book-halant.jpg": "{{ 'book-halant.jpg' | asset_url }}",
-        "assets/book-halant.jpg": "{{ 'book-halant.jpg' | asset_url }}",
-        "./assets/book-halant.jpg": "{{ 'book-halant.jpg' | asset_url }}",
-        "book-halant": "{{ 'book-halant.jpg' | asset_url }}",
-        "book-halaq.jpg": "{{ 'book-halaq.jpg' | asset_url }}",
-        "assets/book-halaq.jpg": "{{ 'book-halaq.jpg' | asset_url }}",
-        "./assets/book-halaq.jpg": "{{ 'book-halaq.jpg' | asset_url }}",
-        "book-halaq": "{{ 'book-halaq.jpg' | asset_url }}",
-        "book-halyog.jpg": "{{ 'book-halyog.jpg' | asset_url }}",
-        "assets/book-halyog.jpg": "{{ 'book-halyog.jpg' | asset_url }}",
-        "./assets/book-halyog.jpg": "{{ 'book-halyog.jpg' | asset_url }}",
-        "book-halyog": "{{ 'book-halyog.jpg' | asset_url }}",
-        "book-highcourt.jpg": "{{ 'book-highcourt.jpg' | asset_url }}",
-        "assets/book-highcourt.jpg": "{{ 'book-highcourt.jpg' | asset_url }}",
-        "./assets/book-highcourt.jpg": "{{ 'book-highcourt.jpg' | asset_url }}",
-        "book-highcourt": "{{ 'book-highcourt.jpg' | asset_url }}",
-        "book-hindi-bhasha.jpg": "{{ 'book-hindi-bhasha.jpg' | asset_url }}",
-        "assets/book-hindi-bhasha.jpg": "{{ 'book-hindi-bhasha.jpg' | asset_url }}",
-        "./assets/book-hindi-bhasha.jpg": "{{ 'book-hindi-bhasha.jpg' | asset_url }}",
-        "book-hindi-bhasha": "{{ 'book-hindi-bhasha.jpg' | asset_url }}",
-        "book-hindi-kavya.jpg": "{{ 'book-hindi-kavya.jpg' | asset_url }}",
-        "assets/book-hindi-kavya.jpg": "{{ 'book-hindi-kavya.jpg' | asset_url }}",
-        "./assets/book-hindi-kavya.jpg": "{{ 'book-hindi-kavya.jpg' | asset_url }}",
-        "book-hindi-kavya": "{{ 'book-hindi-kavya.jpg' | asset_url }}",
-        "book-hindi-sahitya-itihas.jpg": "{{ 'book-hindi-sahitya-itihas.jpg' | asset_url }}",
-        "assets/book-hindi-sahitya-itihas.jpg": "{{ 'book-hindi-sahitya-itihas.jpg' | asset_url }}",
-        "./assets/book-hindi-sahitya-itihas.jpg": "{{ 'book-hindi-sahitya-itihas.jpg' | asset_url }}",
-        "book-hindi-sahitya-itihas": "{{ 'book-hindi-sahitya-itihas.jpg' | asset_url }}",
-        "book-hindi-vyakaran.jpg": "{{ 'book-hindi-vyakaran.jpg' | asset_url }}",
-        "assets/book-hindi-vyakaran.jpg": "{{ 'book-hindi-vyakaran.jpg' | asset_url }}",
-        "./assets/book-hindi-vyakaran.jpg": "{{ 'book-hindi-vyakaran.jpg' | asset_url }}",
-        "book-hindi-vyakaran": "{{ 'book-hindi-vyakaran.jpg' | asset_url }}",
-        "book-jaane-jaan-lucknow.jpg": "{{ 'book-jaane-jaan-lucknow.jpg' | asset_url }}",
-        "assets/book-jaane-jaan-lucknow.jpg": "{{ 'book-jaane-jaan-lucknow.jpg' | asset_url }}",
-        "./assets/book-jaane-jaan-lucknow.jpg": "{{ 'book-jaane-jaan-lucknow.jpg' | asset_url }}",
-        "book-jaane-jaan-lucknow": "{{ 'book-jaane-jaan-lucknow.jpg' | asset_url }}",
-        "book-kabira-khada.jpg": "{{ 'book-kabira-khada.jpg' | asset_url }}",
-        "assets/book-kabira-khada.jpg": "{{ 'book-kabira-khada.jpg' | asset_url }}",
-        "./assets/book-kabira-khada.jpg": "{{ 'book-kabira-khada.jpg' | asset_url }}",
-        "book-kabira-khada": "{{ 'book-kabira-khada.jpg' | asset_url }}",
-        "book-kasauti.jpg": "{{ 'book-kasauti.jpg' | asset_url }}",
-        "assets/book-kasauti.jpg": "{{ 'book-kasauti.jpg' | asset_url }}",
-        "./assets/book-kasauti.jpg": "{{ 'book-kasauti.jpg' | asset_url }}",
-        "book-kasauti": "{{ 'book-kasauti.jpg' | asset_url }}",
-        "book-kyon-jaun-elia.jpg": "{{ 'book-kyon-jaun-elia.jpg' | asset_url }}",
-        "assets/book-kyon-jaun-elia.jpg": "{{ 'book-kyon-jaun-elia.jpg' | asset_url }}",
-        "./assets/book-kyon-jaun-elia.jpg": "{{ 'book-kyon-jaun-elia.jpg' | asset_url }}",
-        "book-kyon-jaun-elia": "{{ 'book-kyon-jaun-elia.jpg' | asset_url }}",
-        "book-lagbhag-single.jpg": "{{ 'book-lagbhag-single.jpg' | asset_url }}",
-        "assets/book-lagbhag-single.jpg": "{{ 'book-lagbhag-single.jpg' | asset_url }}",
-        "./assets/book-lagbhag-single.jpg": "{{ 'book-lagbhag-single.jpg' | asset_url }}",
-        "book-lagbhag-single": "{{ 'book-lagbhag-single.jpg' | asset_url }}",
-        "book-lawful-awful.jpg": "{{ 'book-lawful-awful.jpg' | asset_url }}",
-        "assets/book-lawful-awful.jpg": "{{ 'book-lawful-awful.jpg' | asset_url }}",
-        "./assets/book-lawful-awful.jpg": "{{ 'book-lawful-awful.jpg' | asset_url }}",
-        "book-lawful-awful": "{{ 'book-lawful-awful.jpg' | asset_url }}",
-        "book-lok-sahitya.jpg": "{{ 'book-lok-sahitya.jpg' | asset_url }}",
-        "assets/book-lok-sahitya.jpg": "{{ 'book-lok-sahitya.jpg' | asset_url }}",
-        "./assets/book-lok-sahitya.jpg": "{{ 'book-lok-sahitya.jpg' | asset_url }}",
-        "book-lok-sahitya": "{{ 'book-lok-sahitya.jpg' | asset_url }}",
-        "book-mahabhoj.jpg": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "assets/book-mahabhoj.jpg": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "./assets/book-mahabhoj.jpg": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "book-mahabhoj": "{{ 'book-mahabhoj.jpg' | asset_url }}",
-        "book-medical-jurisprudence.jpg": "{{ 'book-medical-jurisprudence.jpg' | asset_url }}",
-        "assets/book-medical-jurisprudence.jpg": "{{ 'book-medical-jurisprudence.jpg' | asset_url }}",
-        "./assets/book-medical-jurisprudence.jpg": "{{ 'book-medical-jurisprudence.jpg' | asset_url }}",
-        "book-medical-jurisprudence": "{{ 'book-medical-jurisprudence.jpg' | asset_url }}",
-        "book-nar-nareeshwar.jpg": "{{ 'book-nar-nareeshwar.jpg' | asset_url }}",
-        "assets/book-nar-nareeshwar.jpg": "{{ 'book-nar-nareeshwar.jpg' | asset_url }}",
-        "./assets/book-nar-nareeshwar.jpg": "{{ 'book-nar-nareeshwar.jpg' | asset_url }}",
-        "book-nar-nareeshwar": "{{ 'book-nar-nareeshwar.jpg' | asset_url }}",
-        "book-nirmala.jpg": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "assets/book-nirmala.jpg": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "./assets/book-nirmala.jpg": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "book-nirmala": "{{ 'book-nirmala.jpg' | asset_url }}",
-        "book-nyay-sangharsh.jpg": "{{ 'book-nyay-sangharsh.jpg' | asset_url }}",
-        "assets/book-nyay-sangharsh.jpg": "{{ 'book-nyay-sangharsh.jpg' | asset_url }}",
-        "./assets/book-nyay-sangharsh.jpg": "{{ 'book-nyay-sangharsh.jpg' | asset_url }}",
-        "book-nyay-sangharsh": "{{ 'book-nyay-sangharsh.jpg' | asset_url }}",
-        "book-patthar-alpatthar.jpg": "{{ 'book-patthar-alpatthar.jpg' | asset_url }}",
-        "assets/book-patthar-alpatthar.jpg": "{{ 'book-patthar-alpatthar.jpg' | asset_url }}",
-        "./assets/book-patthar-alpatthar.jpg": "{{ 'book-patthar-alpatthar.jpg' | asset_url }}",
-        "book-patthar-alpatthar": "{{ 'book-patthar-alpatthar.jpg' | asset_url }}",
-        "book-placeholder.jpg": "{{ 'book-placeholder.jpg' | asset_url }}",
-        "assets/book-placeholder.jpg": "{{ 'book-placeholder.jpg' | asset_url }}",
-        "./assets/book-placeholder.jpg": "{{ 'book-placeholder.jpg' | asset_url }}",
-        "book-placeholder": "{{ 'book-placeholder.jpg' | asset_url }}",
-        "book-placeholder.svg": "{{ 'book-placeholder.svg' | asset_url }}",
-        "assets/book-placeholder.svg": "{{ 'book-placeholder.svg' | asset_url }}",
-        "./assets/book-placeholder.svg": "{{ 'book-placeholder.svg' | asset_url }}",
-        "book-placeholder": "{{ 'book-placeholder.svg' | asset_url }}",
-        "book-ranjish-hi-sahi.jpg": "{{ 'book-ranjish-hi-sahi.jpg' | asset_url }}",
-        "assets/book-ranjish-hi-sahi.jpg": "{{ 'book-ranjish-hi-sahi.jpg' | asset_url }}",
-        "./assets/book-ranjish-hi-sahi.jpg": "{{ 'book-ranjish-hi-sahi.jpg' | asset_url }}",
-        "book-ranjish-hi-sahi": "{{ 'book-ranjish-hi-sahi.jpg' | asset_url }}",
-        "book-ratan-tata.jpg": "{{ 'book-ratan-tata.jpg' | asset_url }}",
-        "assets/book-ratan-tata.jpg": "{{ 'book-ratan-tata.jpg' | asset_url }}",
-        "./assets/book-ratan-tata.jpg": "{{ 'book-ratan-tata.jpg' | asset_url }}",
-        "book-ratan-tata": "{{ 'book-ratan-tata.jpg' | asset_url }}",
-        "book-samvidhan.jpg": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "assets/book-samvidhan.jpg": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "./assets/book-samvidhan.jpg": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "book-samvidhan": "{{ 'book-samvidhan.jpg' | asset_url }}",
-        "book-sanhita.jpg": "{{ 'book-sanhita.jpg' | asset_url }}",
-        "assets/book-sanhita.jpg": "{{ 'book-sanhita.jpg' | asset_url }}",
-        "./assets/book-sanhita.jpg": "{{ 'book-sanhita.jpg' | asset_url }}",
-        "book-sanhita": "{{ 'book-sanhita.jpg' | asset_url }}",
-        "book-savarkar.jpg": "{{ 'book-savarkar.jpg' | asset_url }}",
-        "assets/book-savarkar.jpg": "{{ 'book-savarkar.jpg' | asset_url }}",
-        "./assets/book-savarkar.jpg": "{{ 'book-savarkar.jpg' | asset_url }}",
-        "book-savarkar": "{{ 'book-savarkar.jpg' | asset_url }}",
-        "book-shekhar.jpg": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "assets/book-shekhar.jpg": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "./assets/book-shekhar.jpg": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "book-shekhar": "{{ 'book-shekhar.jpg' | asset_url }}",
-        "book-shilp-vidhi.jpg": "{{ 'book-shilp-vidhi.jpg' | asset_url }}",
-        "assets/book-shilp-vidhi.jpg": "{{ 'book-shilp-vidhi.jpg' | asset_url }}",
-        "./assets/book-shilp-vidhi.jpg": "{{ 'book-shilp-vidhi.jpg' | asset_url }}",
-        "book-shilp-vidhi": "{{ 'book-shilp-vidhi.jpg' | asset_url }}",
-        "book-soochana.jpg": "{{ 'book-soochana.jpg' | asset_url }}",
-        "assets/book-soochana.jpg": "{{ 'book-soochana.jpg' | asset_url }}",
-        "./assets/book-soochana.jpg": "{{ 'book-soochana.jpg' | asset_url }}",
-        "book-soochana": "{{ 'book-soochana.jpg' | asset_url }}",
-        "book-tarkash.jpg": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "assets/book-tarkash.jpg": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "./assets/book-tarkash.jpg": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "book-tarkash": "{{ 'book-tarkash.jpg' | asset_url }}",
-        "book-tumhare-shahar.jpg": "{{ 'book-tumhare-shahar.jpg' | asset_url }}",
-        "assets/book-tumhare-shahar.jpg": "{{ 'book-tumhare-shahar.jpg' | asset_url }}",
-        "./assets/book-tumhare-shahar.jpg": "{{ 'book-tumhare-shahar.jpg' | asset_url }}",
-        "book-tumhare-shahar": "{{ 'book-tumhare-shahar.jpg' | asset_url }}",
-        "favicon-192x192.png": "{{ 'favicon-192x192.png' | asset_url }}",
-        "assets/favicon-192x192.png": "{{ 'favicon-192x192.png' | asset_url }}",
-        "./assets/favicon-192x192.png": "{{ 'favicon-192x192.png' | asset_url }}",
-        "favicon-192x192": "{{ 'favicon-192x192.png' | asset_url }}",
-        "favicon-32x32.png": "{{ 'favicon-32x32.png' | asset_url }}",
-        "assets/favicon-32x32.png": "{{ 'favicon-32x32.png' | asset_url }}",
-        "./assets/favicon-32x32.png": "{{ 'favicon-32x32.png' | asset_url }}",
-        "favicon-32x32": "{{ 'favicon-32x32.png' | asset_url }}",
-        "favicon-48x48.png": "{{ 'favicon-48x48.png' | asset_url }}",
-        "assets/favicon-48x48.png": "{{ 'favicon-48x48.png' | asset_url }}",
-        "./assets/favicon-48x48.png": "{{ 'favicon-48x48.png' | asset_url }}",
-        "favicon-48x48": "{{ 'favicon-48x48.png' | asset_url }}",
-        "favicon-96x96.png": "{{ 'favicon-96x96.png' | asset_url }}",
-        "assets/favicon-96x96.png": "{{ 'favicon-96x96.png' | asset_url }}",
-        "./assets/favicon-96x96.png": "{{ 'favicon-96x96.png' | asset_url }}",
-        "favicon-96x96": "{{ 'favicon-96x96.png' | asset_url }}",
-        "hero-book-arundhati.jpg": "{{ 'hero-book-arundhati.jpg' | asset_url }}",
-        "assets/hero-book-arundhati.jpg": "{{ 'hero-book-arundhati.jpg' | asset_url }}",
-        "./assets/hero-book-arundhati.jpg": "{{ 'hero-book-arundhati.jpg' | asset_url }}",
-        "hero-book-arundhati": "{{ 'hero-book-arundhati.jpg' | asset_url }}",
-        "hero-book-darius.jpg": "{{ 'hero-book-darius.jpg' | asset_url }}",
-        "assets/hero-book-darius.jpg": "{{ 'hero-book-darius.jpg' | asset_url }}",
-        "./assets/hero-book-darius.jpg": "{{ 'hero-book-darius.jpg' | asset_url }}",
-        "hero-book-darius": "{{ 'hero-book-darius.jpg' | asset_url }}",
-        "hero-book-dhuaan.jpg": "{{ 'hero-book-dhuaan.jpg' | asset_url }}",
-        "assets/hero-book-dhuaan.jpg": "{{ 'hero-book-dhuaan.jpg' | asset_url }}",
-        "./assets/hero-book-dhuaan.jpg": "{{ 'hero-book-dhuaan.jpg' | asset_url }}",
-        "hero-book-dhuaan": "{{ 'hero-book-dhuaan.jpg' | asset_url }}",
-        "hero-book-dozakh.jpg": "{{ 'hero-book-dozakh.jpg' | asset_url }}",
-        "assets/hero-book-dozakh.jpg": "{{ 'hero-book-dozakh.jpg' | asset_url }}",
-        "./assets/hero-book-dozakh.jpg": "{{ 'hero-book-dozakh.jpg' | asset_url }}",
-        "hero-book-dozakh": "{{ 'hero-book-dozakh.jpg' | asset_url }}",
-        "hero-book-kasaibada.jpg": "{{ 'hero-book-kasaibada.jpg' | asset_url }}",
-        "assets/hero-book-kasaibada.jpg": "{{ 'hero-book-kasaibada.jpg' | asset_url }}",
-        "./assets/hero-book-kasaibada.jpg": "{{ 'hero-book-kasaibada.jpg' | asset_url }}",
-        "hero-book-kasaibada": "{{ 'hero-book-kasaibada.jpg' | asset_url }}",
-        "hero-book-kasaibada.webp": "{{ 'hero-book-kasaibada.webp' | asset_url }}",
-        "assets/hero-book-kasaibada.webp": "{{ 'hero-book-kasaibada.webp' | asset_url }}",
-        "./assets/hero-book-kasaibada.webp": "{{ 'hero-book-kasaibada.webp' | asset_url }}",
-        "hero-book-kasaibada": "{{ 'hero-book-kasaibada.webp' | asset_url }}",
-        "hero-book-murakami-cropped.jpg": "{{ 'hero-book-murakami-cropped.jpg' | asset_url }}",
-        "assets/hero-book-murakami-cropped.jpg": "{{ 'hero-book-murakami-cropped.jpg' | asset_url }}",
-        "./assets/hero-book-murakami-cropped.jpg": "{{ 'hero-book-murakami-cropped.jpg' | asset_url }}",
-        "hero-book-murakami-cropped": "{{ 'hero-book-murakami-cropped.jpg' | asset_url }}",
-        "hero-book-murakami.jpg": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "assets/hero-book-murakami.jpg": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "./assets/hero-book-murakami.jpg": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "hero-book-murakami": "{{ 'hero-book-murakami.jpg' | asset_url }}",
-        "hero-book-psychology-money.jpg": "{{ 'hero-book-psychology-money.jpg' | asset_url }}",
-        "assets/hero-book-psychology-money.jpg": "{{ 'hero-book-psychology-money.jpg' | asset_url }}",
-        "./assets/hero-book-psychology-money.jpg": "{{ 'hero-book-psychology-money.jpg' | asset_url }}",
-        "hero-book-psychology-money": "{{ 'hero-book-psychology-money.jpg' | asset_url }}",
-        "hero-book-rumi.png": "{{ 'hero-book-rumi.png' | asset_url }}",
-        "assets/hero-book-rumi.png": "{{ 'hero-book-rumi.png' | asset_url }}",
-        "./assets/hero-book-rumi.png": "{{ 'hero-book-rumi.png' | asset_url }}",
-        "hero-book-rumi": "{{ 'hero-book-rumi.png' | asset_url }}",
-        "hero-book-sudha-murty.jpg": "{{ 'hero-book-sudha-murty.jpg' | asset_url }}",
-        "assets/hero-book-sudha-murty.jpg": "{{ 'hero-book-sudha-murty.jpg' | asset_url }}",
-        "./assets/hero-book-sudha-murty.jpg": "{{ 'hero-book-sudha-murty.jpg' | asset_url }}",
-        "hero-book-sudha-murty": "{{ 'hero-book-sudha-murty.jpg' | asset_url }}",
-        "hero-book-thanda-ghost.jpg": "{{ 'hero-book-thanda-ghost.jpg' | asset_url }}",
-        "assets/hero-book-thanda-ghost.jpg": "{{ 'hero-book-thanda-ghost.jpg' | asset_url }}",
-        "./assets/hero-book-thanda-ghost.jpg": "{{ 'hero-book-thanda-ghost.jpg' | asset_url }}",
-        "hero-book-thanda-ghost": "{{ 'hero-book-thanda-ghost.jpg' | asset_url }}",
-        "hero-book-ujli-raaten.jpg": "{{ 'hero-book-ujli-raaten.jpg' | asset_url }}",
-        "assets/hero-book-ujli-raaten.jpg": "{{ 'hero-book-ujli-raaten.jpg' | asset_url }}",
-        "./assets/hero-book-ujli-raaten.jpg": "{{ 'hero-book-ujli-raaten.jpg' | asset_url }}",
-        "hero-book-ujli-raaten": "{{ 'hero-book-ujli-raaten.jpg' | asset_url }}",
-        "hero-book-wimpy-kid.jpg": "{{ 'hero-book-wimpy-kid.jpg' | asset_url }}",
-        "assets/hero-book-wimpy-kid.jpg": "{{ 'hero-book-wimpy-kid.jpg' | asset_url }}",
-        "./assets/hero-book-wimpy-kid.jpg": "{{ 'hero-book-wimpy-kid.jpg' | asset_url }}",
-        "hero-book-wimpy-kid": "{{ 'hero-book-wimpy-kid.jpg' | asset_url }}",
-        "hero-chitralekha.jpg": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "assets/hero-chitralekha.jpg": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "./assets/hero-chitralekha.jpg": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "hero-chitralekha": "{{ 'hero-chitralekha.jpg' | asset_url }}",
-        "hero-godan.jpg": "{{ 'hero-godan.jpg' | asset_url }}",
-        "assets/hero-godan.jpg": "{{ 'hero-godan.jpg' | asset_url }}",
-        "./assets/hero-godan.jpg": "{{ 'hero-godan.jpg' | asset_url }}",
-        "hero-godan": "{{ 'hero-godan.jpg' | asset_url }}",
-        "hero-gypsy.jpg": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "assets/hero-gypsy.jpg": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "./assets/hero-gypsy.jpg": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "hero-gypsy": "{{ 'hero-gypsy.jpg' | asset_url }}",
-        "hero-kuchh-ishq.jpg": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "assets/hero-kuchh-ishq.jpg": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "./assets/hero-kuchh-ishq.jpg": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "hero-kuchh-ishq": "{{ 'hero-kuchh-ishq.jpg' | asset_url }}",
-        "hero-raag-darbari.jpg": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "assets/hero-raag-darbari.jpg": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "./assets/hero-raag-darbari.jpg": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "hero-raag-darbari": "{{ 'hero-raag-darbari.jpg' | asset_url }}",
-        "hero-rashmirathi.jpg": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "assets/hero-rashmirathi.jpg": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "./assets/hero-rashmirathi.jpg": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "hero-rashmirathi": "{{ 'hero-rashmirathi.jpg' | asset_url }}",
-        "icon-account.svg": "{{ 'icon-account.svg' | asset_url }}",
-        "assets/icon-account.svg": "{{ 'icon-account.svg' | asset_url }}",
-        "./assets/icon-account.svg": "{{ 'icon-account.svg' | asset_url }}",
-        "icon-account": "{{ 'icon-account.svg' | asset_url }}",
-        "icon-add-to-cart.svg": "{{ 'icon-add-to-cart.svg' | asset_url }}",
-        "assets/icon-add-to-cart.svg": "{{ 'icon-add-to-cart.svg' | asset_url }}",
-        "./assets/icon-add-to-cart.svg": "{{ 'icon-add-to-cart.svg' | asset_url }}",
-        "icon-add-to-cart": "{{ 'icon-add-to-cart.svg' | asset_url }}",
-        "icon-arrow.svg": "{{ 'icon-arrow.svg' | asset_url }}",
-        "assets/icon-arrow.svg": "{{ 'icon-arrow.svg' | asset_url }}",
-        "./assets/icon-arrow.svg": "{{ 'icon-arrow.svg' | asset_url }}",
-        "icon-arrow": "{{ 'icon-arrow.svg' | asset_url }}",
-        "icon-available.svg": "{{ 'icon-available.svg' | asset_url }}",
-        "assets/icon-available.svg": "{{ 'icon-available.svg' | asset_url }}",
-        "./assets/icon-available.svg": "{{ 'icon-available.svg' | asset_url }}",
-        "icon-available": "{{ 'icon-available.svg' | asset_url }}",
-        "icon-caret.svg": "{{ 'icon-caret.svg' | asset_url }}",
-        "assets/icon-caret.svg": "{{ 'icon-caret.svg' | asset_url }}",
-        "./assets/icon-caret.svg": "{{ 'icon-caret.svg' | asset_url }}",
-        "icon-caret": "{{ 'icon-caret.svg' | asset_url }}",
-        "icon-cart.svg": "{{ 'icon-cart.svg' | asset_url }}",
-        "assets/icon-cart.svg": "{{ 'icon-cart.svg' | asset_url }}",
-        "./assets/icon-cart.svg": "{{ 'icon-cart.svg' | asset_url }}",
-        "icon-cart": "{{ 'icon-cart.svg' | asset_url }}",
-        "icon-checkmark-burst.svg": "{{ 'icon-checkmark-burst.svg' | asset_url }}",
-        "assets/icon-checkmark-burst.svg": "{{ 'icon-checkmark-burst.svg' | asset_url }}",
-        "./assets/icon-checkmark-burst.svg": "{{ 'icon-checkmark-burst.svg' | asset_url }}",
-        "icon-checkmark-burst": "{{ 'icon-checkmark-burst.svg' | asset_url }}",
-        "icon-checkmark.svg": "{{ 'icon-checkmark.svg' | asset_url }}",
-        "assets/icon-checkmark.svg": "{{ 'icon-checkmark.svg' | asset_url }}",
-        "./assets/icon-checkmark.svg": "{{ 'icon-checkmark.svg' | asset_url }}",
-        "icon-checkmark": "{{ 'icon-checkmark.svg' | asset_url }}",
-        "icon-chevron-left.svg": "{{ 'icon-chevron-left.svg' | asset_url }}",
-        "assets/icon-chevron-left.svg": "{{ 'icon-chevron-left.svg' | asset_url }}",
-        "./assets/icon-chevron-left.svg": "{{ 'icon-chevron-left.svg' | asset_url }}",
-        "icon-chevron-left": "{{ 'icon-chevron-left.svg' | asset_url }}",
-        "icon-chevron-right.svg": "{{ 'icon-chevron-right.svg' | asset_url }}",
-        "assets/icon-chevron-right.svg": "{{ 'icon-chevron-right.svg' | asset_url }}",
-        "./assets/icon-chevron-right.svg": "{{ 'icon-chevron-right.svg' | asset_url }}",
-        "icon-chevron-right": "{{ 'icon-chevron-right.svg' | asset_url }}",
-        "icon-close-menu.svg": "{{ 'icon-close-menu.svg' | asset_url }}",
-        "assets/icon-close-menu.svg": "{{ 'icon-close-menu.svg' | asset_url }}",
-        "./assets/icon-close-menu.svg": "{{ 'icon-close-menu.svg' | asset_url }}",
-        "icon-close-menu": "{{ 'icon-close-menu.svg' | asset_url }}",
-        "icon-close.svg": "{{ 'icon-close.svg' | asset_url }}",
-        "assets/icon-close.svg": "{{ 'icon-close.svg' | asset_url }}",
-        "./assets/icon-close.svg": "{{ 'icon-close.svg' | asset_url }}",
-        "icon-close": "{{ 'icon-close.svg' | asset_url }}",
-        "icon-delete.svg": "{{ 'icon-delete.svg' | asset_url }}",
-        "assets/icon-delete.svg": "{{ 'icon-delete.svg' | asset_url }}",
-        "./assets/icon-delete.svg": "{{ 'icon-delete.svg' | asset_url }}",
-        "icon-delete": "{{ 'icon-delete.svg' | asset_url }}",
-        "icon-discount.svg": "{{ 'icon-discount.svg' | asset_url }}",
-        "assets/icon-discount.svg": "{{ 'icon-discount.svg' | asset_url }}",
-        "./assets/icon-discount.svg": "{{ 'icon-discount.svg' | asset_url }}",
-        "icon-discount": "{{ 'icon-discount.svg' | asset_url }}",
-        "icon-double-chevron.svg": "{{ 'icon-double-chevron.svg' | asset_url }}",
-        "assets/icon-double-chevron.svg": "{{ 'icon-double-chevron.svg' | asset_url }}",
-        "./assets/icon-double-chevron.svg": "{{ 'icon-double-chevron.svg' | asset_url }}",
-        "icon-double-chevron": "{{ 'icon-double-chevron.svg' | asset_url }}",
-        "icon-error.svg": "{{ 'icon-error.svg' | asset_url }}",
-        "assets/icon-error.svg": "{{ 'icon-error.svg' | asset_url }}",
-        "./assets/icon-error.svg": "{{ 'icon-error.svg' | asset_url }}",
-        "icon-error": "{{ 'icon-error.svg' | asset_url }}",
-        "icon-external.svg": "{{ 'icon-external.svg' | asset_url }}",
-        "assets/icon-external.svg": "{{ 'icon-external.svg' | asset_url }}",
-        "./assets/icon-external.svg": "{{ 'icon-external.svg' | asset_url }}",
-        "icon-external": "{{ 'icon-external.svg' | asset_url }}",
-        "icon-filter.svg": "{{ 'icon-filter.svg' | asset_url }}",
-        "assets/icon-filter.svg": "{{ 'icon-filter.svg' | asset_url }}",
-        "./assets/icon-filter.svg": "{{ 'icon-filter.svg' | asset_url }}",
-        "icon-filter": "{{ 'icon-filter.svg' | asset_url }}",
-        "icon-filters-close.svg": "{{ 'icon-filters-close.svg' | asset_url }}",
-        "assets/icon-filters-close.svg": "{{ 'icon-filters-close.svg' | asset_url }}",
-        "./assets/icon-filters-close.svg": "{{ 'icon-filters-close.svg' | asset_url }}",
-        "icon-filters-close": "{{ 'icon-filters-close.svg' | asset_url }}",
-        "icon-grid-default.svg": "{{ 'icon-grid-default.svg' | asset_url }}",
-        "assets/icon-grid-default.svg": "{{ 'icon-grid-default.svg' | asset_url }}",
-        "./assets/icon-grid-default.svg": "{{ 'icon-grid-default.svg' | asset_url }}",
-        "icon-grid-default": "{{ 'icon-grid-default.svg' | asset_url }}",
-        "icon-grid-dense.svg": "{{ 'icon-grid-dense.svg' | asset_url }}",
-        "assets/icon-grid-dense.svg": "{{ 'icon-grid-dense.svg' | asset_url }}",
-        "./assets/icon-grid-dense.svg": "{{ 'icon-grid-dense.svg' | asset_url }}",
-        "icon-grid-dense": "{{ 'icon-grid-dense.svg' | asset_url }}",
-        "icon-info.svg": "{{ 'icon-info.svg' | asset_url }}",
-        "assets/icon-info.svg": "{{ 'icon-info.svg' | asset_url }}",
-        "./assets/icon-info.svg": "{{ 'icon-info.svg' | asset_url }}",
-        "icon-info": "{{ 'icon-info.svg' | asset_url }}",
-        "icon-inventory.svg": "{{ 'icon-inventory.svg' | asset_url }}",
-        "assets/icon-inventory.svg": "{{ 'icon-inventory.svg' | asset_url }}",
-        "./assets/icon-inventory.svg": "{{ 'icon-inventory.svg' | asset_url }}",
-        "icon-inventory": "{{ 'icon-inventory.svg' | asset_url }}",
-        "icon-menu.svg": "{{ 'icon-menu.svg' | asset_url }}",
-        "assets/icon-menu.svg": "{{ 'icon-menu.svg' | asset_url }}",
-        "./assets/icon-menu.svg": "{{ 'icon-menu.svg' | asset_url }}",
-        "icon-menu": "{{ 'icon-menu.svg' | asset_url }}",
-        "icon-minus.svg": "{{ 'icon-minus.svg' | asset_url }}",
-        "assets/icon-minus.svg": "{{ 'icon-minus.svg' | asset_url }}",
-        "./assets/icon-minus.svg": "{{ 'icon-minus.svg' | asset_url }}",
-        "icon-minus": "{{ 'icon-minus.svg' | asset_url }}",
-        "icon-one-col-mobile.svg": "{{ 'icon-one-col-mobile.svg' | asset_url }}",
-        "assets/icon-one-col-mobile.svg": "{{ 'icon-one-col-mobile.svg' | asset_url }}",
-        "./assets/icon-one-col-mobile.svg": "{{ 'icon-one-col-mobile.svg' | asset_url }}",
-        "icon-one-col-mobile": "{{ 'icon-one-col-mobile.svg' | asset_url }}",
-        "icon-orders.svg": "{{ 'icon-orders.svg' | asset_url }}",
-        "assets/icon-orders.svg": "{{ 'icon-orders.svg' | asset_url }}",
-        "./assets/icon-orders.svg": "{{ 'icon-orders.svg' | asset_url }}",
-        "icon-orders": "{{ 'icon-orders.svg' | asset_url }}",
-        "icon-pause.svg": "{{ 'icon-pause.svg' | asset_url }}",
-        "assets/icon-pause.svg": "{{ 'icon-pause.svg' | asset_url }}",
-        "./assets/icon-pause.svg": "{{ 'icon-pause.svg' | asset_url }}",
-        "icon-pause": "{{ 'icon-pause.svg' | asset_url }}",
-        "icon-play.svg": "{{ 'icon-play.svg' | asset_url }}",
-        "assets/icon-play.svg": "{{ 'icon-play.svg' | asset_url }}",
-        "./assets/icon-play.svg": "{{ 'icon-play.svg' | asset_url }}",
-        "icon-play": "{{ 'icon-play.svg' | asset_url }}",
-        "icon-plus.svg": "{{ 'icon-plus.svg' | asset_url }}",
-        "assets/icon-plus.svg": "{{ 'icon-plus.svg' | asset_url }}",
-        "./assets/icon-plus.svg": "{{ 'icon-plus.svg' | asset_url }}",
-        "icon-plus": "{{ 'icon-plus.svg' | asset_url }}",
-        "icon-reset.svg": "{{ 'icon-reset.svg' | asset_url }}",
-        "assets/icon-reset.svg": "{{ 'icon-reset.svg' | asset_url }}",
-        "./assets/icon-reset.svg": "{{ 'icon-reset.svg' | asset_url }}",
-        "icon-reset": "{{ 'icon-reset.svg' | asset_url }}",
-        "icon-search.svg": "{{ 'icon-search.svg' | asset_url }}",
-        "assets/icon-search.svg": "{{ 'icon-search.svg' | asset_url }}",
-        "./assets/icon-search.svg": "{{ 'icon-search.svg' | asset_url }}",
-        "icon-search": "{{ 'icon-search.svg' | asset_url }}",
-        "icon-shopify.svg": "{{ 'icon-shopify.svg' | asset_url }}",
-        "assets/icon-shopify.svg": "{{ 'icon-shopify.svg' | asset_url }}",
-        "./assets/icon-shopify.svg": "{{ 'icon-shopify.svg' | asset_url }}",
-        "icon-shopify": "{{ 'icon-shopify.svg' | asset_url }}",
-        "icon-unavailable.svg": "{{ 'icon-unavailable.svg' | asset_url }}",
-        "assets/icon-unavailable.svg": "{{ 'icon-unavailable.svg' | asset_url }}",
-        "./assets/icon-unavailable.svg": "{{ 'icon-unavailable.svg' | asset_url }}",
-        "icon-unavailable": "{{ 'icon-unavailable.svg' | asset_url }}",
-        "icon-warning.svg": "{{ 'icon-warning.svg' | asset_url }}",
-        "assets/icon-warning.svg": "{{ 'icon-warning.svg' | asset_url }}",
-        "./assets/icon-warning.svg": "{{ 'icon-warning.svg' | asset_url }}",
-        "icon-warning": "{{ 'icon-warning.svg' | asset_url }}",
-        "indigo-books-logo.png": "{{ 'indigo-books-logo.png' | asset_url }}",
-        "assets/indigo-books-logo.png": "{{ 'indigo-books-logo.png' | asset_url }}",
-        "./assets/indigo-books-logo.png": "{{ 'indigo-books-logo.png' | asset_url }}",
-        "indigo-books-logo": "{{ 'indigo-books-logo.png' | asset_url }}",
-        "indigo-emblem.png": "{{ 'indigo-emblem.png' | asset_url }}",
-        "assets/indigo-emblem.png": "{{ 'indigo-emblem.png' | asset_url }}",
-        "./assets/indigo-emblem.png": "{{ 'indigo-emblem.png' | asset_url }}",
-        "indigo-emblem": "{{ 'indigo-emblem.png' | asset_url }}",
-        "indigo-emblem.svg": "{{ 'indigo-emblem.svg' | asset_url }}",
-        "assets/indigo-emblem.svg": "{{ 'indigo-emblem.svg' | asset_url }}",
-        "./assets/indigo-emblem.svg": "{{ 'indigo-emblem.svg' | asset_url }}",
-        "indigo-emblem": "{{ 'indigo-emblem.svg' | asset_url }}",
-        "logo.png": "{{ 'logo.png' | asset_url }}",
-        "assets/logo.png": "{{ 'logo.png' | asset_url }}",
-        "./assets/logo.png": "{{ 'logo.png' | asset_url }}",
-        "logo": "{{ 'logo.png' | asset_url }}",
-        "hero-godan.jpg": "{{ 'hero-godan.jpg' | asset_url }}"
+      
+      window.getCoverUrl = function(rawPath) {
+        if (!rawPath) return '';
+        if (rawPath.indexOf('http') === 0 || rawPath.indexOf('data:') === 0 || rawPath.indexOf('//') === 0) return rawPath;
+        var fname = rawPath.replace(/^\.?\/?assets\//, '');
+        return window.SHOPIFY_ASSET_URL_ROOT + fname;
       };
 
       window.getFallbackCoverSvg = function(title, author) {
         var t = (title || 'Indigo Books').replace(/<[^>]*>/g, '').substring(0, 32);
         var a = (author || 'Indigo Classics').replace(/<[^>]*>/g, '').substring(0, 24);
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="100%" height="100%">' +
-          '<defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2B1A17"/><stop offset="100%" stop-color="#140D0B"/></linearGradient></defs>' +
-          '<rect width="200" height="300" fill="url(#g)"/>' +
-          '<rect x="0" y="0" width="10" height="300" fill="rgba(255,255,255,0.12)"/>' +
-          '<rect x="16" y="16" width="168" height="268" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 3"/>' +
-          '<circle cx="100" cy="76" r="28" fill="none" stroke="#D4AF37" stroke-width="1.2"/>' +
-          '<text x="100" y="82" fill="#D4AF37" font-family="serif" font-size="18" font-weight="bold" text-anchor="middle">IB</text>' +
-          '<text x="100" y="146" fill="#FAF8F5" font-family="serif" font-size="13" font-weight="bold" text-anchor="middle">' + t + '</text>' +
-          '<text x="100" y="176" fill="#D4AF37" font-family="sans-serif" font-size="10" text-anchor="middle">By ' + a + '</text>' +
-          '<text x="100" y="260" fill="#999999" font-family="sans-serif" font-size="8" letter-spacing="1.5" text-anchor="middle">INDIGO BOOKS INDIA</text>' +
+          '<rect width="100%" height="100%" fill="#1E293B"/>' +
+          '<rect x="8" y="8" width="184" height="284" fill="none" stroke="#D4AF37" stroke-width="1.5"/>' +
+          '<rect x="14" y="14" width="172" height="272" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="3,3"/>' +
+          '<text x="50%" y="42%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="bold">' + t + '</text>' +
+          '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-size="9" letter-spacing="1">' + a + '</text>' +
+          '<text x="50%" y="85%" dominant-baseline="middle" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="7.5" letter-spacing="1.5">INDIGO BOOKS INDIA</text>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      };
-
-      window.getCoverUrl = function(coverPath, defaultTitle) {
-        if (!coverPath) {
-          if (defaultTitle && window.getFallbackCoverSvg) {
-            return window.getFallbackCoverSvg(defaultTitle, '');
-          }
-          return (window.PODIUM_CDN_COVERS && (window.PODIUM_CDN_COVERS['hero-godan.jpg'] || window.PODIUM_CDN_COVERS['assets/hero-godan.jpg'])) ||
-                 (window.SHOPIFY_ASSET_URL_ROOT ? window.SHOPIFY_ASSET_URL_ROOT + 'hero-godan.jpg' : 'assets/hero-godan.jpg');
-        }
-        // If already absolute HTTP/HTTPS, protocol-relative '//', or data URI, return DIRECTLY without tampering
-        if (coverPath.indexOf('http://') === 0 || coverPath.indexOf('https://') === 0 || coverPath.indexOf('//') === 0 || coverPath.indexOf('data:') === 0) {
-          return coverPath;
-        }
-        var clean = coverPath.replace(/^(\.\/)?assets\//, '').replace(/^\//, '');
-        if (window.PODIUM_CDN_COVERS) {
-          if (window.PODIUM_CDN_COVERS[coverPath]) return window.PODIUM_CDN_COVERS[coverPath];
-          if (window.PODIUM_CDN_COVERS[clean]) return window.PODIUM_CDN_COVERS[clean];
-          if (window.PODIUM_CDN_COVERS['assets/' + clean]) return window.PODIUM_CDN_COVERS['assets/' + clean];
-          var baseName = clean.split('.')[0];
-          if (window.PODIUM_CDN_COVERS[baseName]) return window.PODIUM_CDN_COVERS[baseName];
-        }
-        if (window.SHOPIFY_ASSET_URL_ROOT) {
-          return window.SHOPIFY_ASSET_URL_ROOT + clean;
-        }
-        return 'assets/' + clean;
       };
 
       window.handleBookCoverError = function(img, title, author) {
@@ -1063,7 +408,7 @@
         img.onerror = null;
         var bookTitle = title || img.getAttribute('data-title') || img.alt || 'Indigo Books';
         var bookAuthor = author || img.getAttribute('data-author') || '';
-        var fallback = (typeof window.getFallbackCoverSvg === 'function') ? window.getFallbackCoverSvg(bookTitle, bookAuthor) : (typeof getFallbackCover === 'function' ? getFallbackCover(bookTitle, bookAuthor) : '');
+        var fallback = window.getFallbackCoverSvg(bookTitle, bookAuthor);
         if (img.parentElement) {
           img.parentElement.style.backgroundImage = 'url("' + fallback + '")';
           img.parentElement.style.backgroundSize = 'cover';
@@ -1073,12 +418,10 @@
         img.src = fallback;
       };
 
-      // Universal self-healing image onerror handler for Shopify CDN
       document.addEventListener('error', function(e) {
         if (e.target && e.target.tagName === 'IMG') {
           var img = e.target;
           var raw = img.getAttribute('src');
-          // Only resolve if it explicitly starts with local relative path 'assets/' or './assets/'
           if (raw && (raw.indexOf('assets/') === 0 || raw.indexOf('./assets/') === 0)) {
             var resolved = window.getCoverUrl(raw);
             if (resolved && resolved !== raw && img.src !== resolved) {
@@ -1086,14 +429,12 @@
               return;
             }
           }
-          // Never force Godan for a different book! Generate book's own SVG cover
           img.onerror = null;
           if (window.getFallbackCoverSvg) {
             img.src = window.getFallbackCoverSvg(img.alt || 'Indigo Books India', '');
           }
         }
       }, true);
-
     </script>
 
     {{ content_for_header }}
@@ -1134,23 +475,16 @@
         <div id="editorialSearchResults" class="editorial-search-results"></div>
       </div>
 
-      <!-- Right: Desktop Reading Bag & 1-Click Express Order -->
+      <!-- Right: Desktop Reading Bag -->
       <div class="editorial-header-actions">
         <button type="button" class="btn-reading-bag" onclick="window.toggleCartDrawer ? window.toggleCartDrawer() : null;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
           <span>Reading Bag (<span id="cartCount">0</span>)</span>
         </button>
-        <button type="button" class="btn-1click-express" onclick="window.openQuickOrderModal ? window.openQuickOrderModal('podium-godan') : null;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E04F33" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          <span>1-Click Order</span>
-        </button>
       </div>
 
       <!-- Right: Mobile Header Quick Actions -->
       <div class="v2-mobile-nav-actions">
-        <button type="button" class="v2-mobile-quick-btn" onclick="window.openQuickOrderModal ? window.openQuickOrderModal('podium-godan') : null;" aria-label="1-Click WhatsApp Order" title="1-Click Order">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E04F33" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        </button>
         <button type="button" class="v2-mobile-bag-btn" onclick="window.toggleCartDrawer ? window.toggleCartDrawer() : null;" aria-label="Reading Bag">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
           <span class="v2-mobile-bag-badge" id="v2MobileBagCount">0</span>
@@ -1179,10 +513,9 @@
           <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 18px;">
             India's premier cultural bookstore rooted in Prayagraj. Over 5,500+ curated publisher editions covering Hindi fiction, Rekhta poetry, competitive law, and global literary masterpieces.
           </p>
-          <div style="font-size: 12px; color: #64748B;">
+          <div style="font-size: 12.5px; color: #94A3B8; line-height: 1.6;">
             Headquarters: Prayagraj, Uttar Pradesh, India<br>
-            Direct Desk: +91 8933063306<br>
-            Email: info@indigobooks.com
+            Email: <a href="mailto:info@indigobooks.com" style="color: #E05A47; text-decoration: none; font-weight: 600;">info@indigobooks.com</a>
           </div>
         </div>
 
@@ -1202,23 +535,29 @@
         <div>
           <h4 class="footer-col-title">Customer Care</h4>
           <ul class="footer-links-list">
-            <li><a href="https://wa.me/918933063306?text=Hello%20Indigo%20Books!%20I%20would%20like%20to%20track%20my%20order." target="_blank">Track Your Order</a></li>
-            <li><a href="https://wa.me/918933063306?text=What%20is%20the%20shipping%20time%20for%20my%20pincode?" target="_blank">Shipping &amp; Delivery Policy</a></li>
-            <li><a href="https://wa.me/918933063306?text=I%20need%20help%20with%20a%20replacement%20or%20return." target="_blank">Easy Returns &amp; Replacements</a></li>
-            <li><a href="https://wa.me/918933063306?text=Bulk%20School%20or%20Library%20order%20inquiry." target="_blank">Bulk / Library / School Orders</a></li>
-            <li><a href="https://wa.me/918933063306?text=Hello!%20I%20have%20a%20question%20about%20Cash%20on%20Delivery." target="_blank">Cash on Delivery (COD) FAQ</a></li>
+            <li><a href="mailto:info@indigobooks.com?subject=Track%20Order">Track Your Order</a></li>
+            <li><a href="mailto:info@indigobooks.com?subject=Shipping%20Policy%20Inquiry">Shipping &amp; Delivery Policy</a></li>
+            <li><a href="mailto:info@indigobooks.com?subject=Return%20or%20Replacement%20Inquiry">Easy Returns &amp; Replacements</a></li>
+            <li><a href="mailto:info@indigobooks.com?subject=Bulk%20Order%20Inquiry">Bulk / Library / School Orders</a></li>
+            <li><a href="mailto:info@indigobooks.com?subject=COD%20FAQ%20Inquiry">Cash on Delivery (COD) FAQ</a></li>
+            <li><a href="mailto:info@indigobooks.com" style="color: #E05A47; font-weight: 700;">Reach Us: info@indigobooks.com</a></li>
           </ul>
         </div>
 
-        <!-- Instant WhatsApp Concierge -->
+        <!-- Store Location & Visitor Desk -->
         <div>
-          <h4 class="footer-col-title">WhatsApp Concierge</h4>
-          <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 16px;">
-            Order any book or get personalized book suggestions directly on WhatsApp with our Prayagraj team.
+          <h4 class="footer-col-title">Store Location</h4>
+          <p style="font-size: 13px; color: #94A3B8; line-height: 1.6; margin-bottom: 12px;">
+            Visit our physical bookstore or contact our team directly from Prayagraj, UP:
           </p>
-          <a href="https://wa.me/918933063306?text=Hello%20Indigo%20Books%20Prayagraj!%20I%20would%20like%20recommendations%20for%20reading." target="_blank" class="nav-whatsapp-btn" style="width: 100%; justify-content: center; padding: 12px 18px;">
-            <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
-            <span>Chat on WhatsApp (+91 8933063306)</span>
+          <div style="font-size: 12.5px; color: #CBD5E1; margin-bottom: 14px; line-height: 1.6;">
+            <strong>Indigo Books India</strong><br>
+            Prayagraj, Uttar Pradesh, India<br>
+            <span style="color: #E05A47; font-weight: 600;">Email: info@indigobooks.com</span>
+          </div>
+          <a href="https://maps.google.com/?q=Indigo+Books+Prayagraj+Uttar+Pradesh+India" target="_blank" rel="noopener noreferrer" class="nav-location-btn" style="width: 100%; justify-content: center; padding: 12px 18px; display: inline-flex; align-items: center; gap: 8px; background: #E05A47; color: #FFFFFF; font-weight: 700; font-size: 13px; border-radius: 8px; text-decoration: none; transition: background 0.2s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #ffffff;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Get Directions on Google Maps</span>
           </a>
         </div>
 
@@ -1238,10 +577,10 @@
     </div>
   </footer>
 
-    <!-- 4. GLOBAL FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/918933063306?text=Hello%20Indigo%20Books%20Prayagraj!%20I%20would%20like%20to%20inquire%20about%20a%20book." target="_blank" class="floating-wa-btn whatsapp-float-btn floating-whatsapp-btn" aria-label="Chat on WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #ffffff;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-    <span class="wa-tooltip">Order on WhatsApp</span>
+    <!-- 4. GLOBAL FLOATING STORE LOCATION BUTTON -->
+    <a href="https://maps.google.com/?q=Indigo+Books+Prayagraj+Uttar+Pradesh+India" target="_blank" rel="noopener noreferrer" class="floating-store-location-btn store-location-float-btn" aria-label="Visit Indigo Books Store in Prayagraj, Uttar Pradesh" title="Visit Indigo Books Store in Prayagraj, Uttar Pradesh">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #ffffff;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+    <span class="store-location-tooltip">Visit Store: Prayagraj, UP</span>
   </a>
 
     <!-- 5. GLOBAL SLIDE-OVER CART DRAWER -->
@@ -1292,9 +631,10 @@
         <button type="button" class="btn-checkout" id="CartDrawerCheckoutBtn" onclick="proceedToCheckout(); return false;" style="width: 100%; background: #121212; color: #FFFFFF; border: none; border-radius: 10px; padding: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(18,18,18,0.2);">
           <span>Proceed to Checkout &rarr;</span>
         </button>
-        <button type="button" class="btn-wa-checkout" onclick="checkoutViaWhatsApp()" style="width: 100%; background: #25D366; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,211,102,0.2);">
-          <span>Order on WhatsApp COD (+91 8933063306)</span>
-        </button>
+        <a href="mailto:info@indigobooks.com?subject=Book%20Order%20Inquiry" class="btn-drawer-email" style="width: 100%; box-sizing: border-box; background: #F8FAFC; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-top: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #E05A47;"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          <span>Email Order Inquiry (info@indigobooks.com)</span>
+        </a>
       </div>
 
       <div style="text-align: center; font-size: 11px; color: #777777; margin-top: 12px;">
@@ -1302,11 +642,6 @@
       </div>
     </div>
   </aside>
-
-
-  <!-- =========================================================================
-       14. UNIVERSAL MINI OVERVIEW MODAL (#indigo-overview-modal)
-       ========================================================================= -->
 
     <!-- 6. GLOBAL UNIVERSAL BOOK OVERVIEW MODAL -->
     <div id="overviewModalOverlay" class="indigo-modal-overlay modal-overlay" onclick="if(event.target === this) window.closeAllIndigoModals()">
@@ -1378,11 +713,6 @@
     </div>
   </div>
 
-
-  <!-- =========================================================================
-       15. MEMBER SIGN IN & SIGN UP MODAL (#loginModalOverlay)
-       ========================================================================= -->
-
     <!-- 7. GLOBAL MEMBER SIGN-IN MODAL -->
     <div id="loginModalOverlay" class="modal-overlay indigo-modal-overlay" onclick="if(event.target === this) toggleLoginModal()">
     <div class="modal-card" style="background: #FFFFFF !important; color: #0F172A !important; border-radius: 16px !important; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45) !important; max-width: 440px !important; width: 100% !important; padding: 32px 28px !important; box-sizing: border-box !important; position: relative !important;" onclick="event.stopPropagation()">
@@ -1451,11 +781,6 @@
       </div>
     </div>
   </div>
-
-
-  <!-- =========================================================================
-       16. 1-CLICK PHONE & GPS EXPRESS CHECKOUT MODAL (#expressPhoneCheckoutModal)
-       ========================================================================= -->
 
     <!-- 8. GLOBAL 1-CLICK PHONE & GPS EXPRESS CHECKOUT MODAL -->
     <div id="expressPhoneCheckoutModal" class="indigo-modal-overlay express-checkout-modal-backdrop" onclick="if(event.target === this) closeExpressPhoneCheckout()" style="display: none;">
@@ -1560,8 +885,6 @@
     </div>
   </div>
 
-  <!-- 17. Order Confirmation Modal -->
-
     <!-- 9. GLOBAL ORDER CONFIRMATION MODAL -->
     <div id="orderConfirmationModal" class="indigo-modal-overlay express-checkout-modal-backdrop" onclick="if(event.target === this) closeOrderConfirmationModal()" style="display: none;">
     <div class="express-checkout-card" style="text-align: center;" onclick="event.stopPropagation()">
@@ -1593,18 +916,18 @@
           <img id="orderConfirmUpiQr" src="" alt="UPI Payment QR" style="width: 150px; height: 150px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFF; padding: 6px;" />
         </div>
         <div style="font-size: 12px; color: #166534; margin-top: 6px;">
-          UPI ID: <strong style="font-family: monospace; font-size: 13px;">8933063306@paytm</strong>
+          UPI ID: <strong style="font-family: monospace; font-size: 13px;">indigobooks@paytm</strong>
         </div>
       </div>
       <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px; margin-bottom: 20px; text-align: left;">
         <div style="font-size: 12px; color: #64748B;">Order Reference:</div>
-        <div id="orderConfirmId" style="font-family: monospace; font-size: 16px; font-weight: 700; color: #0F172A; margin-top: 2px;">#IND-893306</div>
+        <div id="orderConfirmId" style="font-family: monospace; font-size: 16px; font-weight: 700; color: #0F172A; margin-top: 2px;">#IND-720491</div>
         <div style="font-size: 12px; color: #64748B; margin-top: 8px;">Estimated Dispatch:</div>
         <div style="font-size: 13.5px; font-weight: 600; color: #16A34A;">Same-Day via Express Pan-India Courier</div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <a id="orderConfirmWaLink" href="https://wa.me/918933063306" target="_blank" style="background: #10B981; color: #FFFFFF; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> Track Order via WhatsApp (+91 8933063306)
+        <a id="orderConfirmWaLink" href="mailto:info@indigobooks.com?subject=Track%20Order" target="_blank" style="background: #1E293B; color: #FFFFFF; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(30, 41, 59, 0.3);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F59E0B;"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> <span>Track Order via Email: info@indigobooks.com</span>
         </a>
         <button type="button" onclick="closeOrderConfirmationModal()" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">
           Continue Browsing Bookstore
@@ -1613,57 +936,10 @@
     </div>
   </div>
 
-    <!-- 10. LIVE SHOPIFY PRODUCTS INJECTION -->
-    <script>
-// Dynamic Shopify Asset Root (Points JavaScript getAssetUrl to Shopify CDN)
-window.SHOPIFY_ASSET_URL_ROOT = "{{ 'theme.css' | asset_url }}".replace(/theme\.css(\?.*)?$/, '');
-
-// Dynamic Shopify Live Products Injection (250 products from Shopify Admin with variants)
-window.SHOPIFY_LIVE_PRODUCTS = [
-  {%- paginate collections.all.products by 250 -%}
-  {%- for product in collections.all.products -%}
-    {
-      id: {{ product.id | json }},
-      variantId: {{ product.selected_or_first_available_variant.id | default: product.variants.first.id | json }},
-      variant_id: {{ product.selected_or_first_available_variant.id | default: product.variants.first.id | json }},
-      title: {{ product.title | json }},
-      handle: {{ product.handle | json }},
-      author: {{ product.vendor | default: "Indigo Books" | json }},
-      vendor: {{ product.vendor | default: "Indigo Books" | json }},
-      type: {{ product.type | json }},
-      price: "₹{{ product.price | money_without_currency }}",
-      compare_at_price: "",
-      oldPrice: "",
-      priceNum: {{ product.price | divided_by: 100.0 }},
-      discount: "",
-      image: "{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 }}{% endif %}",
-      coverUrl: "{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 }}{% endif %}",
-      cover: "{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 }}{% endif %}",
-      format: {% if product.variants.first.title != 'Default Title' %}{{ product.variants.first.title | json }}{% else %}"Paperback"{% endif %},
-      variants: [
-        {%- for v in product.variants -%}
-          {
-            id: {{ v.id | json }},
-            title: {{ v.title | json }},
-            price: {{ v.price | divided_by: 100.0 }},
-            available: {{ v.available | json }},
-            sku: {{ v.sku | json }}
-          }{%- unless forloop.last -%},{%- endunless -%}
-        {%- endfor -%}
-      ],
-      url: {{ product.url | json }},
-      tags: {{ product.tags | json }},
-      description: {{ product.description | strip_html | truncate: 280 | json }}
-    }{%- unless forloop.last -%},{%- endunless -%}
-  {%- endfor -%}
-  {%- endpaginate -%}
-];
-    </script>
-
-    <!-- 9. GLOBAL JS ENGINE -->
+    <!-- 10. GLOBAL JS ENGINE -->
     <script src="{{ 'main-store.js' | asset_url }}" defer="defer"></script>
 
-    <!-- 10. LUCIDE ICONS ACTIVATION -->
+    <!-- 11. LUCIDE ICONS ACTIVATION -->
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         if (typeof lucide !== 'undefined') {

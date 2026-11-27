@@ -16,7 +16,7 @@
             <article class="blog-card">
               {%- if article.image -%}
                 <a href="{{ article.url }}" class="blog-card__image-link">
-                  <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy">
+                  <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy" width="600" height="338">
                 </a>
               {%- endif -%}
               <div class="blog-card__content">

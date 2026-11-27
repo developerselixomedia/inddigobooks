@@ -14,7 +14,7 @@
 
     {%- if article.image -%}
       <div class="blog-post-featured-media">
-        <img src="{{ article.image | image_url: width: 1000 }}" alt="{{ article.title | escape }}" loading="lazy">
+        <img src="{{ article.image | image_url: width: 1000 }}" alt="{{ article.title | escape }}" width="1200" height="675" loading="lazy">
       </div>
     {%- endif -%}
 

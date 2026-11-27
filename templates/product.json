@@ -1,11 +1,11 @@
 {
   "sections": {
-    "main_product": {
+    "main": {
       "type": "main-product",
       "settings": {}
     }
   },
   "order": [
-    "main_product"
+    "main"
   ]
 }

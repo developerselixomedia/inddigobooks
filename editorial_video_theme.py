@@ -2715,7 +2715,7 @@ EDITORIAL_STYLE = """<style id="indigo-editorial-video-theme">
 EDITORIAL_HOMEPAGE_HTML = """<!-- =========================================================================
      1. VIDEO 1: FLOATING 14-BOOK SCATTER HERO (00:00 - 00:03)
      ========================================================================= -->
-<section id="editorial-scatter-hero">
+<section id="editorial-scatter-hero" style="position: relative !important; min-height: 800px !important; height: 92vh !important; width: 100% !important; background: #FAF8F5 !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important;">
   <!-- Central Editorial Serif Headline -->
   <div class="scatter-headline-center">
     <h1 class="scatter-title">
@@ -2726,7 +2726,7 @@ EDITORIAL_HOMEPAGE_HTML = """<!-- ==============================================
     </div>
 
     <!-- Mobile-Exclusive 3D Curated Book Showcase (Visible ONLY on Mobile <= 768px) -->
-    <div class="v2-mobile-hero-showcase">
+    <div class="v2-mobile-hero-showcase" style="display: none;">
       <div class="v2-mobile-book-deck">
         <div class="v2-mobile-deck-card v2-deck-left" onclick="window.openSoloBookPage ? window.openSoloBookPage('hero-book-raag') : null;">
           <img src="assets/hero-raag-darbari.jpg" alt="Raag Darbari" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Raag Darbari', 'Shrilal Shukla')" />
@@ -2754,72 +2754,72 @@ EDITORIAL_HOMEPAGE_HTML = """<!-- ==============================================
   </svg>
 
   <!-- 14 Floating Parallax Book Covers from shopify_products_import.csv -->
-  <div class="scatter-book-cover" style="top: 10%; left: 6%;" data-depth="0.35" onclick="window.openSoloBookPage('hero-book-godan')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 10%; left: 6%;" data-depth="0.35" onclick="window.openSoloBookPage('hero-book-godan')">
     <img src="assets/hero-godan.jpg" alt="Godan" style="width: 88px; height: 132px;" onerror="this.src='assets/hero-godan.jpg'" />
     <span class="scatter-book-caption">Godan</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 6%; left: 34%;" data-depth="0.6" onclick="window.openSoloBookPage('hero-book-raag')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 6%; left: 34%;" data-depth="0.6" onclick="window.openSoloBookPage('hero-book-raag')">
     <img src="assets/hero-raag-darbari.jpg" alt="Raag Darbari" style="width: 105px; height: 156px;" onerror="this.src='assets/hero-raag-darbari.jpg'" />
     <span class="scatter-book-caption">Raag Darbari</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 12%; right: 28%;" data-depth="0.25" onclick="window.openSoloBookPage('hero-book-chitralekha')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 12%; right: 28%;" data-depth="0.25" onclick="window.openSoloBookPage('hero-book-chitralekha')">
     <img src="assets/hero-chitralekha.jpg" alt="Chitralekha" style="width: 82px; height: 124px;" onerror="this.src='assets/hero-chitralekha.jpg'" />
     <span class="scatter-book-caption">Chitralekha</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 8%; right: 7%;" data-depth="0.5" onclick="window.openSoloBookPage('hero-book-rashmirathi')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 8%; right: 7%;" data-depth="0.5" onclick="window.openSoloBookPage('hero-book-rashmirathi')">
     <img src="assets/hero-rashmirathi.jpg" alt="Rashmirathi" style="width: 98px; height: 146px;" onerror="this.src='assets/hero-rashmirathi.jpg'" />
     <span class="scatter-book-caption">Rashmirathi</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 40%; left: 3%;" data-depth="0.75" onclick="window.openSoloBookPage('hero-book-kuchh-ishq')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 40%; left: 3%;" data-depth="0.75" onclick="window.openSoloBookPage('hero-book-kuchh-ishq')">
     <img src="assets/hero-kuchh-ishq.jpg" alt="Kuchh Ishq Kiya" style="width: 114px; height: 170px;" onerror="this.src='assets/hero-kuchh-ishq.jpg'" />
     <span class="scatter-book-caption">Kuchh Ishq Kiya</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 42%; right: 4%;" data-depth="0.4" onclick="window.openSoloBookPage('hero-book-gypsy')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 42%; right: 4%;" data-depth="0.4" onclick="window.openSoloBookPage('hero-book-gypsy')">
     <img src="assets/hero-gypsy.jpg" alt="Gypsy" style="width: 92px; height: 138px;" onerror="this.src='assets/hero-gypsy.jpg'" />
     <span class="scatter-book-caption">Gypsy</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 12%; left: 8%;" data-depth="0.3" onclick="window.openSoloBookPage('book-tarkash')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 12%; left: 8%;" data-depth="0.3" onclick="window.openSoloBookPage('book-tarkash')">
     <img src="assets/book-tarkash.jpg" alt="Tarkash" style="width: 86px; height: 128px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Tarkash', 'Javed Akhtar')" />
     <span class="scatter-book-caption">Tarkash</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 8%; left: 24%;" data-depth="0.65" onclick="window.openSoloBookPage('book-aadha-gaon')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 8%; left: 24%;" data-depth="0.65" onclick="window.openSoloBookPage('book-aadha-gaon')">
     <img src="assets/book-aadha-gaon.jpg" alt="Aadha Gaon" style="width: 102px; height: 152px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Aadha Gaon', 'Rahi Masoom Raza')" />
     <span class="scatter-book-caption">Aadha Gaon</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 10%; right: 26%;" data-depth="0.45" onclick="window.openSoloBookPage('book-mahabhoj')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 10%; right: 26%;" data-depth="0.45" onclick="window.openSoloBookPage('book-mahabhoj')">
     <img src="assets/book-mahabhoj.jpg" alt="Mahabhoj" style="width: 90px; height: 136px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Mahabhoj', 'Mannu Bhandari')" />
     <span class="scatter-book-caption">Mahabhoj</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 14%; right: 8%;" data-depth="0.7" onclick="window.openSoloBookPage('book-shekhar')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 14%; right: 8%;" data-depth="0.7" onclick="window.openSoloBookPage('book-shekhar')">
     <img src="assets/book-shekhar.jpg" alt="Shekhar" style="width: 110px; height: 164px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Shekhar Ek Jeevani', 'Agyeya')" />
     <span class="scatter-book-caption">Shekhar Ek Jeevani</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 28%; left: 18%;" data-depth="0.2" onclick="window.openSoloBookPage('book-gaban')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 28%; left: 18%;" data-depth="0.2" onclick="window.openSoloBookPage('book-gaban')">
     <img src="assets/book-gaban.jpg" alt="Gaban" style="width: 74px; height: 112px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Gaban', 'Premchand')" />
     <span class="scatter-book-caption">Gaban</span>
   </div>
 
-  <div class="scatter-book-cover" style="top: 26%; right: 18%;" data-depth="0.3" onclick="window.openSoloBookPage('book-nirmala')">
+  <div class="scatter-book-cover" style="position: absolute !important; top: 26%; right: 18%;" data-depth="0.3" onclick="window.openSoloBookPage('book-nirmala')">
     <img src="assets/book-nirmala.jpg" alt="Nirmala" style="width: 76px; height: 114px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Nirmala', 'Premchand')" />
     <span class="scatter-book-caption">Nirmala</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 24%; left: 42%;" data-depth="0.55" onclick="window.openSoloBookPage('hero-book-murakami')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 24%; left: 42%;" data-depth="0.55" onclick="window.openSoloBookPage('hero-book-murakami')">
     <img src="assets/hero-book-murakami.jpg" alt="Murakami Set" style="width: 96px; height: 142px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Haruki Murakami Collection', 'Haruki Murakami')" />
     <span class="scatter-book-caption">Murakami Collection</span>
   </div>
 
-  <div class="scatter-book-cover" style="bottom: 22%; right: 42%;" data-depth="0.5" onclick="window.openSoloBookPage('book-samvidhan')">
+  <div class="scatter-book-cover" style="position: absolute !important; bottom: 22%; right: 42%;" data-depth="0.5" onclick="window.openSoloBookPage('book-samvidhan')">
     <img src="assets/book-samvidhan.jpg" alt="Samvidhan" style="width: 94px; height: 140px;" onerror="window.handleBookCoverError && window.handleBookCoverError(this, 'Bharat Ka Samvidhan', 'Dr. B.R. Ambedkar')" />
     <span class="scatter-book-caption">Bharat Ka Samvidhan</span>
   </div>
@@ -3196,13 +3196,9 @@ EDITORIAL_SOLO_HTML = """<!-- ==================================================
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
             <span>Add to Reading Bag</span>
           </button>
-          <button type="button" class="v2-btn-buy-now" onclick="window.handleSoloBuyNow()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span>Buy Now (Instant Checkout)</span>
-          </button>
-          <button type="button" class="v2-btn-wa-cod" onclick="window.handleSoloWhatsApp()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
-            <span>Order on WhatsApp COD</span>
+          <button type="button" class="v2-btn-wa-cod" onclick="window.handleSoloWhatsApp()" style="background: #0F172A; color: #FFF; border: 1px solid #0F172A;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email: info@indigobooks.com</span>
           </button>
         </div>
 
@@ -3238,9 +3234,6 @@ EDITORIAL_SOLO_HTML = """<!-- ==================================================
           <button type="button" class="v2-btn-add-bag" style="flex: 1;" onclick="window.handleSoloAddToCart()">
             Add to Reading Bag
           </button>
-          <button type="button" class="v2-btn-buy-now" style="flex: 1;" onclick="window.handleSoloBuyNow()">
-            ⚡ Buy Now (Instant Checkout)
-          </button>
         </div>
       </div>
     </div>
@@ -3255,9 +3248,9 @@ EDITORIAL_SOLO_HTML = """<!-- ==================================================
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
         <span>Preview</span>
       </button>
-      <button type="button" class="v2-dock-btn" id="v2DockGetBtn" title="1-Click Express Order" onclick="window.handleSoloBuyNow()">
+      <button type="button" class="v2-dock-btn" id="v2DockGetBtn" title="Add to Reading Bag" onclick="window.handleSoloAddToCart()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-        <span>Get Book</span>
+        <span>Add to Bag</span>
       </button>
     </aside>
 
@@ -3267,12 +3260,9 @@ EDITORIAL_SOLO_HTML = """<!-- ==================================================
         <div style="font-size: 10.5px; color: #777; text-transform: uppercase; letter-spacing: 0.04em;" id="v2MobileBuyBarFormat">Paperback</div>
         <div style="font-size: 18px; font-weight: 700; color: #121212;" id="v2MobileBuyBarPrice">&#8377;450.00</div>
       </div>
-      <button type="button" onclick="window.handleSoloBuyNow()" style="background: #121212; color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">
-        ⚡ Buy Now
-      </button>
-      <button type="button" onclick="window.handleSoloAddToBag()" style="background: #25D366; color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-        <span>Add to Bag</span>
+      <button type="button" onclick="window.handleSoloAddToBag()" style="background: #0F172A; color: #FFFFFF; border: none; border-radius: 999px; padding: 12px 24px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+        <span>Add to Reading Bag</span>
       </button>
     </div>
   </div>
@@ -4300,6 +4290,16 @@ EDITORIAL_SCRIPT = """<script id="indigo-editorial-video-script">
     // Always reset to 'home' after closing a book so future navigation returns to home by default
     previousViewBeforeSolo = 'home';
     window.previousViewBeforeSolo = 'home';
+
+    // Restore browser URL to homepage for clean navigation & analytics tracking
+    try {
+      if (window.location.pathname.startsWith('/products/')) {
+        window.history.pushState({ type: 'home' }, 'Indigo Books India — Premier Online Bookstore', '/');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'page_view', { page_path: '/', page_title: 'Indigo Books India — Premier Online Bookstore' });
+        }
+      }
+    } catch(e) {}
   };
 
   window.openSoloBookPage = function(bookId) {
@@ -4882,6 +4882,20 @@ EDITORIAL_SCRIPT = """<script id="indigo-editorial-video-script">
       soloView.style.display = 'flex';
       soloView.scrollTop = 0;
     }
+
+    // Dedicated Product Page URL Sync for Full Analytics Tracking & Direct Sharing
+    try {
+      var pHandle = found.handle || (found.id ? String(found.id).replace(/^(hero-book-|book-|podium-)/, '') : '');
+      if (pHandle) {
+        var targetPath = '/products/' + pHandle;
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ bookId: found.id, handle: pHandle, type: 'solo' }, found.title + ' — Indigo Books India', targetPath);
+        }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'page_view', { page_path: targetPath, page_title: found.title + ' — Indigo Books India' });
+        }
+      }
+    } catch(e) {}
   };
 
   /* 3D SPREAD OPENING TOGGLE (-180deg flip on hover & click!) */
@@ -5267,18 +5281,9 @@ EDITORIAL_SCRIPT = """<script id="indigo-editorial-video-script">
 
   window.handleSoloWhatsApp = function() {
     if (!currentActiveBook) return;
-    if (typeof window.fbq === 'function') {
-      window.fbq('trackCustom', 'WhatsAppLead', {
-        content_name: currentActiveBook.title,
-        content_category: currentActiveBook.genre || 'Books',
-        value: currentActiveBook.selectedPrice || currentActiveBook.price || 299,
-        currency: 'INR'
-      });
-    }
-    var num = '918933063306';
-    var text = 'Hello Indigo Books India! I would like to order: *' + currentActiveBook.title + '* by ' + currentActiveBook.author + ' (' + currentActiveBook.price + '). Please confirm availability and share COD details!';
-    var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
-    window.open(url, '_blank');
+    var subject = 'Order Inquiry: ' + currentActiveBook.title;
+    var body = 'Hello Indigo Books India! I would like to inquire about ordering: ' + currentActiveBook.title + ' by ' + currentActiveBook.author + ' (' + currentActiveBook.price + '). Please confirm availability and dispatch from Prayagraj.';
+    window.location.href = 'mailto:info@indigobooks.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   };
 
   window.handleSoloGetBook = function() {

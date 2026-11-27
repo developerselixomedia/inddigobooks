@@ -196,23 +196,16 @@ def build_preview_html():
         <div id="editorialSearchResults" class="editorial-search-results"></div>
       </div>
 
-      <!-- Right: Desktop Reading Bag & 1-Click Express Order -->
+      <!-- Right: Desktop Reading Bag -->
       <div class="editorial-header-actions">
         <button type="button" class="btn-reading-bag" onclick="window.toggleCartDrawer ? window.toggleCartDrawer() : null;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
           <span>Reading Bag (<span id="cartCount">0</span>)</span>
         </button>
-        <button type="button" class="btn-1click-express" onclick="window.openQuickOrderModal ? window.openQuickOrderModal('podium-godan') : null;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E04F33" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          <span>1-Click Order</span>
-        </button>
       </div>
 
       <!-- Right: Mobile Header Quick Actions -->
       <div class="v2-mobile-nav-actions">
-        <button type="button" class="v2-mobile-quick-btn" onclick="window.openQuickOrderModal ? window.openQuickOrderModal('podium-godan') : null;" aria-label="1-Click WhatsApp Order" title="1-Click Order">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E04F33" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        </button>
         <button type="button" class="v2-mobile-bag-btn" onclick="window.toggleCartDrawer ? window.toggleCartDrawer() : null;" aria-label="Reading Bag">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
           <span class="v2-mobile-bag-badge" id="v2MobileBagCount">0</span>
@@ -222,15 +215,15 @@ def build_preview_html():
   </header>
 
   <!-- Slide-out Mobile Navigation Drawer & Backdrop (Directly on Body for 100% Isolation & Clean Layering) -->
-  <div id="v2MobileDrawerBackdrop" class="v2-mobile-drawer-backdrop" onclick="window.toggleMobileDrawer ? window.toggleMobileDrawer(false) : null;"></div>
-  <aside id="v2MobileDrawer" class="v2-mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <div id="v2MobileDrawerBackdrop" class="v2-mobile-drawer-backdrop" style="position: fixed; inset: 0; background: rgba(18, 18, 18, 0.6); z-index: 2147483645; display: none; opacity: 0; pointer-events: none;" onclick="window.toggleMobileDrawer ? window.toggleMobileDrawer(false) : null;"></div>
+  <aside id="v2MobileDrawer" class="v2-mobile-drawer" style="position: fixed; top: 0; left: 0; width: min(85vw, 340px); height: 100vh; height: 100dvh; background: #FAF8F5; z-index: 2147483646; transform: translateX(-105%); display: flex; flex-direction: column; overflow-y: auto; pointer-events: none;" aria-label="Mobile Navigation Drawer">
     <!-- Drawer Top Bar -->
-    <div class="v2-drawer-top-bar">
-      <div class="v2-drawer-brand">
-        <img src="assets/indigo-books-logo.png" alt="Indigo Books" class="v2-drawer-logo-img" onerror="this.src='assets/logo.png'" />
+    <div class="v2-drawer-top-bar" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #E2E8F0;">
+      <div class="v2-drawer-brand" style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/indigo-books-logo.png" alt="Indigo Books" class="v2-drawer-logo-img" style="height: 30px !important; max-width: 130px !important; width: auto !important; object-fit: contain !important;" width="130" height="30" onerror="this.src='assets/logo.png'" />
         <div class="v2-drawer-brand-text">
-          <span class="v2-drawer-brand-name">INDIGO BOOKS</span>
-          <span class="v2-drawer-brand-sub">PRAYAGRAJ &bull; INDIA</span>
+          <span class="v2-drawer-brand-name" style="font-family: var(--font-serif); font-size: 14px; font-weight: 800; color: #0F172A; letter-spacing: 0.04em;">INDIGO BOOKS</span>
+          <span class="v2-drawer-brand-sub" style="font-size: 9.5px; font-weight: 700; color: #64748B; letter-spacing: 0.08em;">PRAYAGRAJ &bull; INDIA</span>
         </div>
       </div>
       <button type="button" class="v2-drawer-close-btn" onclick="window.toggleMobileDrawer ? window.toggleMobileDrawer(false) : null;" aria-label="Close Menu">
@@ -313,10 +306,7 @@ def build_preview_html():
 
     <!-- Drawer Footer Actions -->
     <div class="v2-drawer-footer">
-      <a href="https://wa.me/918933063306?text=Hello%20Indigo%20Books%20India%2C%20I%20would%20like%20to%20order%20books." target="_blank" rel="noopener noreferrer" class="v2-drawer-wa-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        <span>WhatsApp Order (+91 8933063306)</span>
-      </a>
+      <a href="mailto:info@indigobooks.com?subject=Book%20Inquiry" class="v2-drawer-wa-btn" style="background: #0F172A;">\n        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>\n        <span>Reach Us: info@indigobooks.com</span>\n      </a>
       <button type="button" class="v2-drawer-bag-btn" onclick="window.toggleMobileDrawer ? window.toggleMobileDrawer(false) : null; window.toggleCartDrawer ? window.toggleCartDrawer(true) : null;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
         <span>Open Reading Bag (<span id="v2DrawerBagCount">0</span>)</span>

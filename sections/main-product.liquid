@@ -8,7 +8,7 @@
   - Inside right page features typeset cream book page with dropped cap
   - Right 58% details card that swaps between metadata/buy actions and reading excerpt
   - Right vertical action dock (Save, Preview, Get Book)
-  Official WhatsApp Concierge: +91 8933063306
+  Official WhatsApp Concierge: info@indigobooks.com
 {% endcomment %}
 
 <section class="section section-main-product v2-solo-product-view is-active" id="MainProduct-{{ section.id }}" data-product-id="{{ product.id }}" style="position: relative; min-height: calc(100vh - 72px); background: #EFECE6; overflow-y: auto; overflow-x: hidden; display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; padding: 28px 20px 48px 20px; box-sizing: border-box;">
@@ -202,11 +202,8 @@
             </button>
           </form>
 
-          <button type="button" class="v2-btn-buy-now" onclick="if(typeof handleSoloBuyNow==='function'){ handleSoloBuyNow(); } else { fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'{{ product.selected_or_first_available_variant.id }}',quantity:1})}).finally(function(){ window.location.href='/checkout'; }); }">
-            ⚡ Buy Now (Instant Checkout)
-          </button>
-          <button type="button" class="v2-btn-wa-cod" onclick="window.open('https://wa.me/918933063306?text=Hello%20Indigo%20Books!%20I%20would%20like%20to%20order:%20{{ product.title | url_encode }}%20({{ product.price | money | url_encode }}).%20Please%20confirm%20availability!','_blank')">
-            💬 Order on WhatsApp COD
+          <button type="button" class="v2-btn-wa-cod" onclick="window.open('mailto:info@indigobooks.com?subject=Order%20Inquiry%20{{ product.title | url_encode }}%20({{ product.price | money | url_encode }}).%20Please%20confirm%20availability!','_blank')">
+            💬 Reach Us: info@indigobooks.com
           </button>
         </div>
 
@@ -262,9 +259,6 @@
           <button type="button" class="v2-btn-add-bag" style="flex: 1;" onclick="document.getElementById('MainAddToCartForm-{{ section.id }}').submit();">
             Add to Reading Bag
           </button>
-          <button type="button" class="v2-btn-buy-now" style="flex: 1;" onclick="if(typeof handleSoloBuyNow==='function'){ handleSoloBuyNow(); } else { fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'{{ product.selected_or_first_available_variant.id }}',quantity:1})}).finally(function(){ window.location.href='/checkout'; }); }">
-            ⚡ Buy Now (Instant Checkout)
-          </button>
         </div>
       </div>
     </div>
@@ -279,9 +273,9 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
         <span>Preview</span>
       </button>
-      <button type="button" class="v2-dock-btn" id="v2DockGetBtn" title="Instant Buy" onclick="if(typeof handleSoloBuyNow==='function'){ handleSoloBuyNow(); } else { fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'{{ product.selected_or_first_available_variant.id }}',quantity:1})}).finally(function(){ window.location.href='/checkout'; }); }">
+      <button type="button" class="v2-dock-btn" id="v2DockGetBtn" title="Add to Reading Bag" onclick="document.getElementById('MainAddToCartForm-{{ section.id }}').submit();">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-        <span>Get Book</span>
+        <span>Add to Bag</span>
       </button>
     </aside>
 
@@ -291,12 +285,9 @@
         <div style="font-size: 10.5px; color: #777; text-transform: uppercase; letter-spacing: 0.04em;" id="v2MobileBuyBarFormat">{{ product.selected_or_first_available_variant.title | default: 'Paperback' }}</div>
         <div style="font-size: 18px; font-weight: 700; color: #121212;" id="v2MobileBuyBarPrice">{{ product.price | money }}</div>
       </div>
-      <button type="button" onclick="if(typeof handleSoloBuyNow==='function'){ handleSoloBuyNow(); } else { fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'{{ product.selected_or_first_available_variant.id }}',quantity:1})}).finally(function(){ window.location.href='/checkout'; }); }" style="background: #121212; color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">
-        ⚡ Buy Now
-      </button>
-      <button type="button" onclick="if(typeof handleSoloAddToCart==='function'){ handleSoloAddToCart(); } else { document.getElementById('MainAddToCartForm-{{ section.id }}').submit(); }" style="background: #25D366; color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-        <span>Add to Bag</span>
+      <button type="button" onclick="if(typeof handleSoloAddToCart==='function'){ handleSoloAddToCart(); } else { document.getElementById('MainAddToCartForm-{{ section.id }}').submit(); }" style="background: #0F172A; color: #FFFFFF; border: none; border-radius: 999px; padding: 12px 24px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+        <span>Add to Reading Bag</span>
       </button>
     </div>
   </div>

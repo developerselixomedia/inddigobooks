@@ -1,42 +1,255 @@
 {% comment %}
-  Main Collection List Page (All Book Categories & Genres)
+  Indigo Books India - Main Collection List Page
+  Serves /collections and /products (all categories/genres overview)
+  Fully responsive with bookstore-grade CSS, constrained book covers, and hover effects.
 {% endcomment %}
 
-<section class="section section-main-collection-list">
-  <div class="page-width">
-    <div class="section-header text-center">
-      <h1 class="section-header__title">All Book Genres & Collections</h1>
-      <p class="section-header__subheading">Explore our entire catalogue of over 2,000 titles categorized by interest</p>
-    </div>
+<style>
+  .section-main-collection-list {
+    background: #FAF8F5;
+    padding: 48px 20px 80px;
+    min-height: 80vh;
+  }
+  .collection-list-container {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .collection-list-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .collection-list-header h1 {
+    font-family: var(--font-serif, 'Merriweather', Georgia, serif);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .collection-list-header p {
+    font-size: 15px;
+    color: #64748B;
+    max-width: 620px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+  .collection-list-nav-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .collection-list-nav-pills a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .collection-list-nav-pills a:hover {
+    background: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
+  }
 
-    {%- paginate collections by 24 -%}
-      <div class="grid grid--4-col grid--2-col-tablet">
-        {%- for collection in collections -%}
-          <div class="grid__item">
-            <a href="{{ collection.url }}" class="collection-card">
-              <div class="collection-card__image-wrap">
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  @media (min-width: 1024px) {
+    .collection-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .collection-card-item {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .collection-card-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+    border-color: #CBD5E1;
+  }
+
+  .collection-card-cover-wrap {
+    width: 100%;
+    height: 260px;
+    background: #F1F5F9;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .collection-card-cover-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.4s ease;
+  }
+  .collection-card-item:hover .collection-card-cover-wrap img {
+    transform: scale(1.05);
+  }
+
+  .collection-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .collection-card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    background: #FFFFFF;
+  }
+  .collection-card-title {
+    font-family: var(--font-serif, 'Merriweather', Georgia, serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 6px;
+    line-height: 1.35;
+  }
+  .collection-card-desc {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .collection-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .collection-card-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0066B3;
+  }
+  .collection-card-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #E04F33;
+  }
+
+  .collection-empty-wrap {
+    text-align: center;
+    padding: 60px 20px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+</style>
+
+<section class="section section-main-collection-list">
+  <div class="collection-list-container">
+    <header class="collection-list-header">
+      <h1>All Book Genres & Collections</h1>
+      <p>Explore our entire catalogue of over 2,000 titles categorized by interest, from Hindi literary masterpieces to academic textbooks and Urdu poetry.</p>
+      
+      <div class="collection-list-nav-pills">
+        <a href="/">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Storefront Home
+        </a>
+        <a href="/#shelf-popular">Popular Picks</a>
+        <a href="/#shelf-hindi">Hindi Classics</a>
+        <a href="/#shelf-poetry">Poetry & Rekhta</a>
+        <a href="/#shelf-law">Law & Criticism</a>
+      </div>
+    </header>
+
+    {%- paginate collections by 36 -%}
+      {%- if collections.size > 0 -%}
+        <div class="collection-grid">
+          {%- for collection in collections -%}
+            <a href="{{ collection.url }}" class="collection-card-item">
+              <div class="collection-card-cover-wrap">
                 {%- if collection.image -%}
-                  <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+                  <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" width="300" height="260" loading="lazy">
                 {%- elsif collection.products.first.featured_media -%}
-                  <img src="{{ collection.products.first.featured_media | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+                  <img src="{{ collection.products.first.featured_media | image_url: width: 600 }}" alt="{{ collection.title | escape }}" width="300" height="260" loading="lazy">
                 {%- else -%}
-                  <div class="collection-card__placeholder">
-                    {% render 'icon', name: 'book' %}
-                  </div>
+                  <img src="{{ 'hero-godan.jpg' | asset_url }}" alt="{{ collection.title | escape }}" width="300" height="260" loading="lazy">
                 {%- endif -%}
+
+                <span class="collection-card-badge">{{ collection.products_count }} Titles</span>
               </div>
-              <div class="collection-card__overlay">
-                <h3 class="collection-card__title">{{ collection.title }}</h3>
-                <span class="collection-card__count">{{ collection.products_count }} Books</span>
+
+              <div class="collection-card-body">
+                <div>
+                  <h2 class="collection-card-title">{{ collection.title }}</h2>
+                  <p class="collection-card-desc">
+                    {% if collection.description != blank %}
+                      {{ collection.description | strip_html | truncate: 90 }}
+                    {% else %}
+                      Curated editions direct from authorized publishers with pan-India delivery.
+                    {% endif %}
+                  </p>
+                </div>
+
+                <div class="collection-card-footer">
+                  <span class="collection-card-count">{{ collection.products_count }} Books</span>
+                  <span class="collection-card-arrow">Browse &rarr;</span>
+                </div>
               </div>
             </a>
-          </div>
-        {%- endfor -%}
-      </div>
+          {%- endfor -%}
+        </div>
 
-      {%- if paginate.pages > 1 -%}
-        <div class="pagination-wrapper text-center">
-          {% render 'pagination', paginate: paginate %}
+        {%- if paginate.pages > 1 -%}
+          <div style="margin-top: 40px; text-align: center;">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="collection-empty-wrap">
+          <h2 style="font-family: var(--font-serif); font-size: 22px; color: #0F172A; margin-bottom: 8px;">Explore 5,559 Curated Editions</h2>
+          <p style="color: #64748B; font-size: 14px; margin-bottom: 24px;">Discover bestselling Hindi literature, Urdu poetry, law reference texts, and children's books on our homepage.</p>
+          <a href="/" style="display: inline-block; padding: 12px 24px; background: #0F172A; color: #FFF; text-decoration: none; border-radius: 8px; font-weight: 600;">Visit Homepage</a>
         </div>
       {%- endif -%}
     {%- endpaginate -%}
@@ -49,4 +262,3 @@
   "settings": []
 }
 {% endschema %}
-

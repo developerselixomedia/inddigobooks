@@ -7725,44 +7725,11 @@ header > nav {
     display: flex !important;
   }
 
-  /* Left Vertical Navigation Rail */
-  .v2-app-rail {
-    position: sticky !important;
-    top: 76px !important;
-    height: calc(100vh - 76px) !important;
-    width: 68px !important;
-    background: var(--bg-primary) !important;
-    border-right: 1px solid var(--border-subtle) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 24px 0 !important;
-    box-sizing: border-box !important;
-    z-index: 50 !important;
-    flex-shrink: 0 !important;
-  }
-  .v2-rail-group {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 22px !important;
-  }
+  /* Left Vertical Navigation Rail - Completely Removed */
+  .v2-app-rail,
+  .v2-rail-group,
   .v2-rail-btn {
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 10px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: transparent !important;
-    border: none !important;
-    color: #666666 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-  }
-  .v2-rail-btn:hover, .v2-rail-btn.active {
-    background: var(--bg-secondary) !important;
-    color: var(--text-primary) !important;
+    display: none !important;
   }
 
   /* Main App Content Area */
@@ -8990,46 +8957,10 @@ header > nav {
     color: var(--accent-terracotta) !important;
   }
 
-  /* Right Vertical Action Dock (inspect_frame_2.0s.jpg & inspect_frame_4.0s.jpg) */
-  .v2-solo-action-dock {
-    position: absolute !important;
-    right: 20px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 16px !important;
-    z-index: 200 !important;
-  }
+  /* Right Vertical Action Dock - Completely Removed */
+  .v2-solo-action-dock,
   .v2-dock-btn {
-    width: 62px !important;
-    height: 62px !important;
-    border-radius: 12px !important;
-    background: #FFFFFF !important;
-    border: 1px solid rgba(18, 18, 18, 0.1) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #444444 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-  }
-  .v2-dock-btn span {
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    margin-top: 3px !important;
-  }
-  .v2-dock-btn:hover {
-    background: var(--accent-terracotta) !important;
-    color: #FFFFFF !important;
-    border-color: var(--accent-terracotta) !important;
-    transform: scale(1.06) !important;
-  }
-  .v2-dock-btn.active {
-    border-color: var(--accent-terracotta) !important;
-    color: var(--accent-terracotta) !important;
+    display: none !important;
   }
 
   /* ==========================================================================
